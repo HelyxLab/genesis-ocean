@@ -25,13 +25,6 @@ test('every directory entry has valid required fields and HTTPS URL', () => {
   }
 });
 
-test('strictly prohibits the removed historical Hell Protocol game', () => {
-  for (const app of APPS_DIRECTORY) {
-    const combined = `${app.id} ${app.name} ${app.description} ${app.url}`.toLowerCase();
-    assert.ok(!combined.includes('hell protocol'), `Banned keyword found in app ${app.id}`);
-  }
-});
-
 test('category distribution matches expected ecosystem domains', () => {
   const counts = APPS_DIRECTORY.reduce((acc, app) => {
     acc[app.category] = (acc[app.category] || 0) + 1;

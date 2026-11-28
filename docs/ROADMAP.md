@@ -1,474 +1,339 @@
-# Genesis Ocean Roadmap
+# Genesis Ocean — Roadmap
 
-This is the living development plan for Genesis Ocean, from the audited Phase 4.3/5.1 baseline through the first public release for desktop and mobile browsers. Update completion states only after implementation, tests, review, and explicit user approval.
+Genesis Ocean evolves incrementally, expanding the exploration experience while preserving its visual identity, independence and commitment to reliable blockchain data.
 
-## Planning baseline
+The [product vision](PRODUCT_VISION.md) describes the experience and architectural principles behind this roadmap.
 
-- Repository: `HelyxLab/genesis-ocean`
-- Maintainer: Helyx
-- Stable release: v1.0.0 (2026-11-25)
+## Current release
+
+**v1.0.0 — November 25, 2026**
+
+- [Live website](https://genesisocean.helyxlab.workers.dev/)
+- [GitHub release](https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0)
 - Release commit: `f985a54325f6a83701d0224b5747161367d41dac`
-- Baseline date: 2026-11-25
-- Stack: Vite, JavaScript ES modules, Three.js, CSS.
-- Application sections: Universe, Uptime, Community Pool, Apps, and Helyx.
-- Default Universe experience: MANUAL.
-- Data sources: Genesis L1 LCD, RPC, WebSocket, and GL1X HTTP API.
-- License: MIT for original source code; reserved branding and third-party licenses remain separate.
-- Hosting: static deployment through Cloudflare Workers.
-- Production website: https://genesisocean.helyxlab.workers.dev/
-- Legacy website: https://genesis-ocean.helyxlab.workers.dev/ (permanent HTTP 301 redirect).
-- Verification: 320 automated tests passed in the clean repository; production build verified and npm audit reported no vulnerabilities.
-- Git tag `v1.0.0` and the official GitHub release are published.
 
-Executable source code and automated tests establish actual implementation status.
-This roadmap governs approved phases, priorities, and development sequencing.
-
-## Operating modes and independence
-
-The Universe will support three distinct modes. These are behavioral requirements, not claims that the modes have been implemented.
-
-### MANUAL
-
-- The visitor controls navigation and selects the core, validators, and delegators.
-- The visitor retains control of camera movement and exploration.
-- No automatic presentation behavior may take control while the visitor is exploring manually.
-
-### AUTO
-
-- The Universe guides an autonomous visual tour of validators and their clusters, with changing highlights and camera movement.
-- AUTO may use presentation animations without waiting for new blockchain transactions.
-- Presentation effects must not be represented as real blockchain activity or imply that an unobserved event occurred.
-- AUTO must yield camera and navigation control whenever MANUAL exploration is active.
-
-### LIVE
-
-- LIVE represents only real Genesis L1 events that have been received and validated.
-- It may highlight participants in evidence-backed operations and confirmed transfers, and will provide the real-event input for the future Activity Log.
-- New-block production is not proof that a transaction or other operation occurred. A block notification may trigger a refresh, but cannot itself create an activity item or transaction animation.
-- LIVE must not invent, simulate, or present unconfirmed operations as real.
-
-### Shared architecture
-
-- MANUAL, AUTO, and LIVE must coexist without one mode corrupting another mode's state or taking control unexpectedly.
-- LIVE event ingestion continues independently of the selected visual mode. Choosing MANUAL or AUTO changes presentation, not whether real events are collected and validated.
-- Preserve the existing Genesis REST/LCD, RPC, and RPC WebSocket architecture. Keep GL1X available as the official explorer and an additional source where its verified capabilities are appropriate; do not treat it as a replacement without an approved, evidence-backed change.
-- Keep real-event ingestion and normalization distinct from visual presentation so that AUTO cannot create LIVE records.
-
-## Status at the v1.0.0 stable release
+The first public release establishes the foundation for future development. The application is operational across its five main sections.
 
 | Area | Status |
-| --- | --- |
-| Genesis L1 direct client | Implemented and tested |
-| GL1X HTTP client | Implemented and tested |
-| Cosmos normalizer | Implemented for supported operations; further coverage planned |
-| Cosmos data adapter | Implemented and tested |
-| Transaction details | LCD and GL1X evidence reconciled by hash |
-| Transaction view contract | Unit-tested; full integration remains pending |
-| Universe / MANUAL | Operational default experience |
-| Uptime | Implemented; 100-block observation window |
-| Community Pool | Implemented; balance, historical comparison and governance |
-| Apps | Implemented; 27 applications and resources |
-| Helyx | Implemented; validator information loaded on demand |
-| AUTO and LIVE | Approved and planned |
-| Wallets and Activity Log | Approved and planned |
-| EVM, IBC and unified activity | Further integration planned |
-| Public release | Published on GitHub and Cloudflare Workers |
+|---|---|
+| Universe | Operational MANUAL exploration |
+| Uptime | Implemented |
+| Community Pool | Implemented |
+| Apps | Implemented |
+| Helyx | Implemented |
+| Genesis L1 data client | Implemented and tested |
+| GL1X data client | Implemented and tested |
+| Cosmos normalization | Supported operations implemented |
+| Selected transaction details | Integrated |
+| Transaction presentation contract | Unit-tested; integration pending |
+| GL1X contextual links | Partially implemented |
+| AUTO and LIVE | Planned |
+| Wallet exploration and Activity Log | Planned |
+| EVM and IBC exploration | Planned |
 
-### Known limitations
+The release established a baseline of 320 passing automated tests and a successful production build. The test suite was run again on November 28, 2026, with all 320 tests passing.
 
-- Indexed Cosmos sender transactions are limited to 50 records per delegator.
-- Transaction discovery is not a complete account history.
-- Non-L1 amounts may display raw denominations.
-- Conflicting provider evidence must remain explicitly identified.
-- Historical balances depend on historical state availability.
-- Governance records without identifiable spending messages cannot always be attributed to the Community Pool.
-- Comprehensive EVM, IBC and unified activity exploration remain pending.
-- Further transaction-view contract integration remains pending.
-- External provider failures must not be masked by silent fallback.
-- Delegation and transaction-list caches use a 60-second TTL.
-- Accessibility and broader performance testing remain future quality work.
-- The production JavaScript bundle exceeds the Vite size-warning threshold.
+## Development sequence
 
-## Phase 4 — Data intelligence and integration
+The approved development order remains:
 
-**Objective:** Build a reliable data layer that does not invent relationships, confirmations, or operation states.
+1. Complete and preserve MANUAL exploration (5.1).
+2. Maintain the behavioral specifications for AUTO and LIVE.
+3. Complete the required data ingestion, normalization and classification work (4.3–4.6 and 4.8).
+4. Implement LIVE (5.3).
+5. Implement AUTO (5.6).
+6. Integrate the three exploration modes (5.7).
+7. Develop wallet exploration (5.2), including the applicable discovery work (4.7).
+8. Develop the Activity Log (5.4).
 
-### 4.1 — GL1X HTTP client: COMPLETE
+Existing phase identifiers remain unchanged. Hybrid integration milestones complement this sequence without independently reordering or expanding it. Any change to dependencies or approved scope requires maintainer review.
 
-Read-only GL1X HTTP client with validated responses, resource caching, stale last-valid responses, pagination helpers, and Cosmos/EVM query methods. Keep its tests as regression coverage when other data-layer work changes.
+## Phase 4 — Data intelligence
 
-### 4.2 — Cosmos transaction normalizer: PARTIALLY IMPLEMENTED
+### 4.1 — GL1X HTTP client
 
-Converts Cosmos transaction details into per-message operations, preserves raw integer amounts and denoms, records evidence references, distinguishes transaction execution from operation status, and keeps insufficiently evidenced results unknown. Transfer, delegate, and undelegate paths are covered by tests. IBC initiation does not imply remote receipt.
+**Complete.**
 
-**Verified improvement:** redelegation normalization uses matching message-scoped evidence. Scheduled completion remains distinct from confirmed completion. Further operation coverage remains planned.
+The existing client supports validated responses, pagination, caching, stale last-valid data and Cosmos/EVM queries.
 
+Preserve its implementation and regression tests.
 
-### 4.3 — Integrate the Cosmos normalizer into the data layer: PARTIALLY COMPLETE
+### 4.2 — Cosmos transaction normalizer
 
-The Cosmos adapter implementation is complete and tested. It feeds selected transaction details through `src/js/transaction-details.js`; it does not normalize the transaction list or the transaction spheres. Genesis RPC/LCD cross-provider verification remains pending, and any fallback strategy requires separate explicit design and approval. Full visual Universe integration remains part of Phase 5.1.
+**Partially implemented.**
 
-Connects the read-only GL1X HTTP client to the Cosmos transaction normalizer with a strict, non-destructive envelope contract, preserving exact provider references and error propagation.
+Supported operations preserve original denominations, exact amounts, participants and message-scoped evidence.
 
-#### Completed deliverables (GL1X transaction adapter: COMPLETE)
+Redelegation normalization uses evidence associated with the corresponding message. Scheduled completion remains distinct from confirmed completion.
 
-- Defined and verified the stable input contract between the GL1X client and normalizer: `createCosmosDataApi({ gl1xApi })` exposing `getNormalizedCosmosTransaction(hash)`.
-- Maintained exact three-field return envelope: `{ raw, normalized, meta }`.
-- Preserved `raw === response.data` and `meta === response.meta` by direct reference without reconstructing, converting, or discarding provider payloads.
-- Preserved stale metadata unchanged (`freshness.state === 'stale'`) and propagated provider/normalizer errors directly without silent fallback.
-- Recognized real GL1X redelegation event keys and canonical participant roles. The matcher uses evidence from the corresponding message without requiring a redundant delegator event attribute.
-- Tested provider/normalizer boundaries across all 13 required categories in `src/js/data/cosmos-data.test.mjs`, with 97 data-layer tests plus 6 transaction-details tests passing (103 total at the audit). Redelegation fixtures include a synthetic `delegator` attribute and do not cover the production shape.
-- Preserved the existing Universe input contract. The later additive selected-transaction detail card is documented under Phase 5.1.
+Extend operation coverage using verified provider payloads and negative test cases. Earlier adapter fixtures include a synthetic `delegator` event attribute and do not establish coverage of the production shape by themselves.
 
+### 4.3 — Cosmos data integration
 
-#### Remaining scope (approved Phase 4.3 work)
+**Partially complete. Related milestones: H1, H4 and 5.1.**
 
-- Complete Genesis RPC/LCD cross-provider verification for claims that both sources can support, with source provenance and uncertainty kept explicit.
-- Preserve the direct GL1X data adapter contract and keep Genesis RPC/LCD as independent complementary verification sources instead of silently substituting one source for another.
-- Never introduce silent, automatic fallback that masks transport or API errors.
-- Never fabricate missing fields, participants, or operations.
+The Cosmos adapter is implemented and tested. Selected transaction details already use it, while transaction lists and spheres continue to use the direct Genesis data path.
 
-#### Future fallback strategy (not an approved deliverable)
+Remaining work:
 
-- Any fallback strategy remains a possible future design topic requiring separate explicit design, evaluation, and human approval before implementation.
-- Fallback orchestration is not an approved Phase 4.3 deliverable unless the roadmap is explicitly updated and approved.
-- Silent automatic fallback remains prohibited.
+- Expand cross-provider verification where supported by Genesis LCD, RPC and GL1X evidence.
+- Complete transaction presentation integration.
+- Preserve provider provenance, freshness and explicit error states.
+
+Any fallback strategy requires separate approval. Silent provider substitution remains outside the approved scope.
 
 ### 4.4 — Cosmos activity pipeline
 
-- Implement account activity retrieval, bounded pagination, cursor validation, deduplication, refresh, and cache behavior.
-- Verify whether account queries return both outgoing and incoming activity; do not treat `message.sender` as a complete account history without evidence.
-- Current implementation note: the Universe query uses `message.sender` only and caps results at 50. Incoming transfers are not included, and the UI must not present this as a complete history.
-- Document indexer coverage, gaps, limits, and freshness in the result metadata.
-- Use new-block notifications as a reason to refresh relevant data. A block notification alone must never create a transaction or activity animation.
-- Keep last-valid data distinguishable from current data.
+Develop reliable activity retrieval with bounded pagination, cursor validation, deduplication and refresh policies.
 
-### 4.5 — EVM activity integration: PLANNED
+Verify incoming and outgoing activity coverage before describing results as account history.
 
-- Use the existing `gl1x-api.js` EVM methods (`getEvmTransaction`, token transfers, logs, address transactions and pagination); do not create a second EVM client.
-- Create a separate EVM transaction model. Do not route EVM records through `cosmos-normalizer.js` or present them as Cosmos operations.
-- Preserve EVM chain identity, receipt status, revert information, log indices, token standards, and denominations.
-- Load EVM details lazily; do not prefetch transactions, receipts, logs or token transfers.
-- Avoid duplicating a Cosmos wrapper and its EVM transaction for the same block; resolve identity explicitly.
-- Use external GL1X pages for heavy contract/log/token detail when Ocean does not need to reproduce it visually.
-- Validate pagination, indexing freshness, errors, and account-query direction.
+Preserve source information and distinguish current, cached and incomplete records.
 
-### 4.6 — Unified activity model: PLANNED
+### 4.5 — EVM activity integration
 
-- Introduce a shared envelope for time, layer/source, transaction identity, participants, status, and evidence.
-- Preserve network-specific payloads and operation types as tagged variants; Cosmos and EVM remain distinguishable.
-- Avoid collapsing Cosmos and EVM addresses, hashes, statuses, or denoms into ambiguous common fields.
-- Treat GL1X `/api/transactions` and `/api/transactions/{hash}` as investigated future inputs, not current dependencies. Reuse only after the separate EVM model exists.
-- Make unknown and partial coverage explicit; do not infer confirmation from an available detail state.
+**Planned. Related milestone: H5.**
 
-### 4.7 — Wallet discovery and indexing
+Reuse the existing GL1X client with a separate EVM transaction model.
 
-- Define the supported meaning of “discovery” before implementation: known address lookup, provider-indexed account history, or a separately operated address index.
-- State historical coverage and indexer limits for every discovery method.
-- Do not claim exhaustive wallet discovery unless the chosen source demonstrates exhaustive coverage.
-- Keep wallet identity and confirmed cross-network aliases separate unless independently verified.
+Preserve receipt status, chain identity, revert information, log indices, token standards and denominations.
+
+Load details on demand and verify indexing coverage. Resolve related Cosmos and EVM transaction identities before combining or displaying records.
+
+### 4.6 — Unified activity model
+
+**Planned.**
+
+Provide consistent activity presentation across Cosmos and EVM without losing network-specific information.
+
+Preserve original transaction identities, participants, operation states, source evidence and coverage limitations.
+
+The GL1X unified API remains an investigated source, not a current application dependency.
+
+### 4.7 — Wallet discovery
+
+Define supported public address lookup and provider-indexed account history.
+
+Document discovery limits and historical coverage. Do not claim exhaustive wallet discovery or assume unverified cross-network address relationships.
+
+No dedicated indexer or database is planned.
 
 ### 4.8 — Operation classification
 
-- Classify transfers, staking operations, IBC, bridge, wrapping, and other recognized operations only from their required evidence.
-- Keep transaction execution, local operation initiation, pending completion, remote receipt, and unknown states distinct.
-- Bridge completion requires destination-chain evidence; a source-chain `deposit` or `transferRemote` call alone is insufficient.
-- Add classification only alongside fixtures from verified provider payloads and negative cases that prevent false positives.
+Extend evidence-based classification of transfers, staking, IBC, bridge and wrapping operations.
 
-## Phase 5 — Visual experiences
+Keep transaction execution, operation initiation, scheduled completion and remote receipt distinct.
 
-**Objective:** Turn verified data into accessible, understandable visual experiences while preserving the established identity and existing behavior.
+Cross-chain completion requires destination-chain evidence.
 
-### 5.1 — Universe: validators, delegators, and real relationships
+## Phase 5 — Visual exploration
 
-**Partially implemented.** Preserve the existing core, validator and delegator clusters, selection/focus behavior, contextual cards, navigation, rotation, glow, and block pulse.
+### 5.1 — Universe
 
-- **Implemented:** Delegator transaction-cluster navigation is reversible. Reopening a loaded delegator reuses per-delegator session data without a new RPC; loading data does not itself open a closed cluster. In-flight RPCs are deduplicated and stale selection callbacks are ignored. The active parent validator is preferred only when the ray also intersects it; the core and unrelated validators retain nearest-hit behavior.
-- **Implemented:** An orientation- and viewport-aware zoom minimum keeps the active parent validator in the frustum, shifting the available zoom range only as much as required. The validator layer bounding sphere is recomputed after the parent branch displacement so Three.js raycasting does not reject the moved instance during its broad-phase test.
-- **Verified:** 13 transaction-cluster state/picking/zoom tests, including a displaced-`InstancedMesh` raycast regression; 5 delegator transaction cache/request tests.
-- **Known limitation:** The in-memory transaction cache lasts for the browser session and does not refresh on re-open; reloading the application starts a new cache session.
-- **Done:** selected transaction details are fetched through the Cosmos adapter by `src/js/transaction-details.js` and rendered in the contextual card.
-- **Done at unit level:** Etapas A/A.1 provide the pure `transaction-view.js` contract with 22 tests, safe normalized projection, raw-reference removal and deep-freezing. It is not imported by the application.
-- **Pending:** normalize the transaction list and transaction spheres against the same adapter; keep status and coverage limitations explicit; integrate LIVE activity only after validation.
-- **Pending contract caveats:** the nested record shape must be reconciled with the flat card/hover fields; `transaction-details.js` must map `available` + `meta.freshness === 'stale'` to the record's `stale` state; coverage must represent total/returned count or be labeled clearly; non-JSON metadata and the lost IBC `source_port`/`source_channel` need explicit handling; `available` must never be treated as confirmed.
-- **Rule:** Keep Universe as the default experience. Do not rebuild working visualization features as part of data migration. The current transaction list is outgoing-only and capped at 50 records.
+**Operational; further integration pending.**
+
+The existing Universe supports validator, delegator and transaction exploration, reversible cluster navigation, contextual cards and camera controls.
+
+Selected transaction details are integrated with the Cosmos adapter.
+
+Complete the remaining transaction presentation work under H1 and H4 without disrupting existing rendering, selection or navigation behavior.
 
 ### 5.2 — Wallets
 
-Planned. Define address search and account detail behavior against supported data coverage. Show network-specific balances, activity coverage, and freshness; do not imply balances or relationships that the sources do not establish.
+**Planned.**
 
-### 5.3 — Live Activity
+Explore public Cosmos and EVM addresses, balances, delegations and available account activity.
 
-Planned. Display only evidence-backed operations. Treat block notifications as refresh triggers, then fetch and validate transaction details before presenting activity.
+Keep coverage and freshness explicit. Wallet exploration must remain read-only and independent of wallet connections.
 
-### 5.4 — Live Activity Log
+### 5.3 — LIVE
 
-Planned. Provide a readable, filterable record of normalized activity, including source, status, partial-data indicators, and verifiable transaction links where available.
+**Planned.**
+
+Represent received and validated blockchain activity using the data pipeline established in Phase 4.
+
+Block notifications trigger data retrieval but do not independently establish transaction activity.
+
+### 5.4 — Activity Log
+
+**Planned.**
+
+Provide chronological, filterable records of verified network activity, with source information, operation status and contextual transaction links.
 
 ### 5.5 — Bridge & Wrapping
 
-Planned. Represent source and destination legs separately, link them only through verified identifiers/evidence, and show pending or unverified state until destination receipt is confirmed.
+**Planned.**
 
-### 5.6 — AUTO mode
+Represent verified cross-chain and wrapped-asset operations, preserving separate source and destination states.
 
-Planned. Add an autonomous visual tour of the existing Universe, including validator and delegator-cluster highlights and camera transitions. AUTO may run without new chain activity, but its presentation animations must never be labeled or logged as real transactions or confirmed network events. It must not take camera control during MANUAL exploration.
+### 5.6 — AUTO
 
-### 5.7 — MANUAL, AUTO, and LIVE navigation integration
+**Planned.**
 
-Planned. Integrate mode selection and transitions with the existing Universe navigation after LIVE and AUTO behavior have been implemented independently. Preserve MANUAL as the default experience and ensure switching presentation modes does not stop LIVE ingestion, discard verified event state, or leave camera/navigation control in an inconsistent state.
+Introduce autonomous visual exploration through camera movement and highlights.
 
-### Section-level status outside numbered phases
+Preserve the distinction between presentation animations and real network activity.
 
-Community Pool and Apps are required product sections. Apps remains an empty layout shell with no approved numbered phase. Community Pool is implemented under H3 using Genesis L1 LCD `/cosmos/distribution/v1beta1/community_pool`; integer atom strings are safe for `formatL1()`.
+### 5.7 — Mode integration
 
-## Hybrid Cosmos + EVM integration plan (approved direction; not implemented)
+**Planned.**
 
-This track records product and architecture direction. It does not reorder the existing Phase 4/5 sequence, and no stage is complete. GL1X API support is not an Ocean implementation. The current Cosmos discovery path remains the Genesis LCD query in the planning baseline.
+Integrate MANUAL, AUTO and LIVE according to the behavioral requirements in the product vision.
 
-### H1 — Consolidate the Cosmos transaction contract: PARTIALLY IMPLEMENTED, NOT INTEGRATED
+Keep MANUAL as the default and preserve independent LIVE event ingestion.
 
-- Preserve Etapas A and A.1 in `src/js/data/transaction-view.js` and its tests; do not recreate them.
-- The contract is unit-tested (22 tests) but not imported by `app.js` or `universe.js`.
-- Resolve pending caveats before integration:
-  - reconcile nested `block`/`discovery` fields with the flat fields read by the current card/hover;
-  - map states explicitly: `not-loaded` before any request; `loading` while a request is in flight; `available` when the normalized result and metadata are current; `stale` when the last-valid result has stale metadata; `unavailable` when the provider explicitly has no transaction; `error` when the request fails, retaining any last-valid detail;
-  - map `transaction-details.js` `available` + stale metadata to the record `stale` state;
-  - represent total/returned coverage or label the 50-record outgoing subset;
-  - decide how non-JSON metadata and the dropped IBC `source_port`/`source_channel` are handled.
-- `available` means the detail is available, never that an operation is confirmed.
-- H1 does not itself authorize UI integration; that belongs to H4.
+## Hybrid Cosmos and EVM milestones
 
-### H2 — GL1X contextual links: PLANNED
+These milestones describe the existing integration direction within the approved architecture. Pending milestones require individual implementation approval.
 
-- Add a small, reusable link builder later; do not embed GL1X as an iframe or duplicate its UI.
-- Canonical base: `https://explorer.genesisl1.org` (deprecated; not used on the website).
-- Planned targets: `/tx/{hash}` (Cosmos or EVM), `/address/{address}`, `/validator/{operator}`, `/block/{height}`, `/community-pool`.
-- External links must use `target="_blank"` and `rel="noopener noreferrer"`.
-- No change to sphere geometry, camera, colors or selection is planned for this stage.
-- No link helper exists today.
+| Milestone | Scope | Status |
+|---|---|---|
+| H1 | Cosmos transaction presentation contract | Unit-tested; not integrated |
+| H2 | Contextual GL1X links | Partially implemented |
+| H3 | Community Pool | Implemented |
+| H4 | Cosmos visual integration | Planned |
+| H5 | EVM integration | Planned |
+| H6 | Further ecosystem data integration | Planned |
 
-### H3 — Community Pool: IMPLEMENTED
+### H1 — Transaction presentation contract
 
-- The GL1X balance snapshot, live chain height, and height-pinned 24-hour Genesis RPC comparison have separate data paths.
-- The Genesis LCD governance response establishes execution for passed native pool-spend messages and canonical legacy-wrapped pool spends. The pinned SDK commits proposal handler state before persisting a passed outcome, and the migration preserves legacy outcomes. The cards use the existing pagination requests. [Pinned governance handler](https://github.com/crypto-org-chain/cosmos-sdk/blob/8d0a31ef043d/x/gov/abci.go) · [Legacy migration](https://github.com/crypto-org-chain/cosmos-sdk/blob/8d0a31ef043d/x/gov/migrations/v3/convert.go)
-- Spending messages must be identifiable to list a proposal. The SDK can remove unsupported messages when it records a failure, so those records cannot be attributed to the pool from this response alone.
-- Governance execution verified during development. The complete suite passed 310 tests, including the Universe cluster suite.
+Preserve `transaction-view.js` and its existing tests.
 
-### H4 — Cosmos integration: PLANNED
+Before application integration:
 
-- Integrate the H1 contract into the existing card and transaction spheres only after the H1 caveats are resolved.
-- Preserve Genesis LCD discovery (`/cosmos/tx/v1beta1/txs`, `message.sender`) in this phase.
-- Preserve `cosmos-normalizer.js`, `cosmos-data.js` and `transaction-details.js`; do not replace them with GL1X heuristics.
-- Keep detail loading lazy and bounded; no prefetch of every transaction.
-- Surface stale data and query failures explicitly; never silently substitute another source.
-- Keep `available` distinct from confirmed; preserve `unknown` statuses.
-- Recording H4 does not itself authorize implementation; separate approval is required.
+- Reconcile nested `block` and `discovery` fields with the current card and hover fields.
+- Map the controller's `available` state with stale provider metadata into the presentation contract's `stale` state.
+- Preserve distinctions between `not-loaded`, `loading`, `available`, `stale`, `unavailable` and `error`.
+- Retain last-valid details where appropriate after errors.
+- Represent total and returned record counts, or explicitly describe limited coverage.
+- Resolve non-JSON metadata handling.
+- Address omitted IBC `source_port` and `source_channel` fields.
 
-### H5 — EVM integration: PLANNED
+Detail availability must never be interpreted as operation confirmation.
 
-- Create an EVM-specific transaction model; do not route EVM through the Cosmos normalizer.
-- Reuse the existing `gl1x-api.js` EVM methods and pagination where appropriate; do not add a second EVM client.
-- Load EVM details only on demand; avoid prefetching receipts, logs, token transfers or contract data.
-- Avoid duplicating a Cosmos `MsgEthereumTx` wrapper and its EVM transaction for the same block; resolve identity explicitly.
-- Use contextual GL1X links for heavy contract/log/token detail when visual reproduction is unnecessary.
-- Adding EVM spheres to the Universe requires a separate product decision and an approved discovery model.
-- No EVM model, data flow or UI exists today.
+H1 does not authorize application integration independently of H4.
 
-### H6 — Future expansions: PLANNED
+### H2 — Contextual GL1X links
 
-Only after H1–H5 are separately approved and evidenced:
+Transaction and Helyx validator links already exist using `https://gl1x.com`.
 
-- IBC transfers/channels, with direction, channel and remote-receipt limits explicit.
-- Enriched validators (uptime, missed blocks, self-delegation, delegator count).
-- Governance proposals and voting.
-- Combined Cosmos/EVM account views.
-- Additional network metrics.
-- All expansions remain lazy, link-heavy and free of a local indexer.
+Evaluate further contextual destinations for addresses, validators, blocks and Community Pool before integrating them.
 
-## Approved development sequence
+Verify routes and identifiers. Preserve secure external-link attributes and existing visual behavior.
 
-This is the approved execution order; it takes precedence over the numeric ordering of existing phase sections. Existing phase identifiers and their planned work remain unchanged.
+### H3 — Community Pool
 
-1. Finish and preserve MANUAL, including verification of the current Universe behavior in Phase 5.1.
-2. Record the AUTO and LIVE behavior specifications. Their requirements are recorded above; this documentation does not mean either mode is implemented.
-3. Develop the event-ingestion and normalization infrastructure in the applicable Phase 4 work, especially Phases 4.3–4.6 and 4.8. Preserve source provenance, validation, and uncertainty. Keep Phase 4.7 wallet-discovery work with the later Wallets step unless a verified dependency is identified.
-4. Implement LIVE under Phase 5.3 using only received and validated real events.
-5. Implement AUTO under Phase 5.6 without fabricating or implying blockchain activity.
-6. Integrate AUTO and LIVE with Universe navigation under Phase 5.7, preserving MANUAL as the default and keeping LIVE ingestion mode-independent.
-7. Develop Wallets under the existing Phase 5.2 scope.
-8. Develop the Activity Log under the existing Phase 5.4 scope, fed by validated real events.
+**Implemented.**
 
-All listed phases remain subject to their existing status and acceptance requirements. Recording this sequence does not mark any implementation phase complete.
+GL1X balance snapshots, Genesis RPC historical comparisons and Genesis LCD governance records have distinct responsibilities.
 
-The H1–H6 hybrid track is recorded separately and does not reorder the sequence above. It starts only with explicit authorization, and its stages remain planned or partially implemented at unit level until implementation, tests, review and approval exist.
+Governance execution classification relies on identifiable spending messages and passed proposal outcomes.
 
-## Post-v1.0.0 product proposals
+Technical references:
 
-The following proposals extend the long-term product direction.
-They are not implemented in v1.0.0 and do not reorder the approved
-development sequence. Each requires an explicit implementation plan,
-acceptance criteria, and maintainer approval.
+- [Governance handler](https://github.com/crypto-org-chain/cosmos-sdk/blob/8d0a31ef043d/x/gov/abci.go)
+- [Legacy governance migration](https://github.com/crypto-org-chain/cosmos-sdk/blob/8d0a31ef043d/x/gov/migrations/v3/convert.go)
 
-### Universe Search
+Records without identifiable spending messages cannot always be attributed to the Community Pool.
 
-- Search validators by moniker and operator address.
-- Search public Cosmos and EVM wallet addresses.
-- Search transaction hashes.
-- Focus the camera on existing matching Universe objects.
-- Load verified relationships on demand when necessary.
-- Preserve MANUAL navigation and existing cluster behavior.
-- Clearly distinguish unavailable records from empty results.
+### H4 — Cosmos visual integration
 
-### Wallet Explorer
+Complete Phase 4.3 and 5.1 integration after resolving H1 limitations.
 
-- Explore public wallet information without connecting or signing
-  with a wallet.
-- Support addresses that do not delegate to an active validator.
-- Create temporary visual representations only when supported
-  by verified blockchain evidence.
-- Remove temporary representations when exploration is reset.
-- Never invent relationships, balances, or transaction activity.
-- Keep this proposal aligned with the existing Phase 5.2 scope.
+Preserve Genesis LCD transaction discovery, existing normalization and lazy detail loading.
 
-### Helyx Names integration
+### H5 — EVM integration
 
-- Investigate optional resolution of .gl1 names to EVM addresses.
-- Reuse the verified Helyx Names resolution interface.
-- Integrate resolved addresses into Universe Search where appropriate.
-- Keep names optional; raw address exploration must remain available.
-- Validate ownership, resolution, network identity, and freshness.
-- Do not assume that a name automatically resolves to both
-  Cosmos and EVM addresses.
-- Do not require wallet connections or transactions.
+Follow Phase 4.5 using the existing GL1X client and a separate EVM model.
 
-### Activity Log interaction
+Adding EVM spheres requires an approved discovery model and product decision.
 
-- Present chronological, filterable, evidence-backed activity.
-- Allow navigation from verified activity to associated Universe objects.
-- Preserve the Phase 5.4 scope and LIVE event-ingestion requirements.
-- Never record AUTO presentation animations as blockchain events.
+### H6 — Further integration
 
-### Performance improvements
-
-- Evaluate deferred loading of Community Pool and Uptime data.
-- Review historical query caching and freshness policies.
-- Measure request volume, memory use, and mobile rendering cost.
-- Consider code splitting only when supported by measured benefits.
-- Preserve data integrity and existing navigation behavior.
+After the preceding milestones are reviewed and approved, evaluate the existing scope for IBC transfers, enriched validator information, governance, combined account views and additional network metrics.
 
 ## Phase 6 — Product quality
 
-**Objective:** Ensure reliable operation on desktop and mobile, including unstable network conditions.
+| Phase | Focus |
+|---|---|
+| 6.1 | Architecture and code review |
+| 6.2 | Integration and data-consistency tests |
+| 6.3 | Performance, memory and rendering |
+| 6.4 | Responsiveness and accessibility |
+| 6.5 | Network failures, stale data and recovery |
+| 6.6 | Security and release readiness |
 
-### 6.1 — Architecture and code review
+Quality work remains ongoing after v1.0.0.
 
-Review module boundaries, provider responsibilities, data contracts, state ownership, and error propagation after the integrations are in place.
+Priorities include browser verification, real-device testing, keyboard navigation, screen-reader support, request efficiency and resource cleanup.
 
-### 6.2 — Integration and data-consistency tests
+Performance objectives include smooth mobile rendering, a sustained 60 FPS target where hardware permits, and Lighthouse performance and accessibility scores above 90. These are aspirational evaluation targets, not verified benchmarks or release requirements.
 
-Test provider adapters, normalization, pagination, deduplication, caching, live refresh, and visual input records. Include failed, partial, stale, duplicate, and out-of-order data.
+## Phase 7 — Release and maintenance
 
-### 6.3 — Performance and memory
+The first public release is complete. Release maintenance continues through the existing delivery process.
 
-Measure API request volume, retained activity history, Three.js object counts, rendering cost, and cleanup behavior. Optimize only against measured bottlenecks.
+| Phase | Responsibility | Status |
+|---|---|---|
+| 7.1 | Production build | Verified at release |
+| 7.2 | Public GitHub repository | Published |
+| 7.3 | Cloudflare Workers deployment | Published |
+| 7.4 | HTTPS and browser security policies | Ongoing verification |
+| 7.5 | External desktop and mobile testing | Further verification pending |
+| 7.6 | Monitoring, recovery and backups | Ongoing maintenance |
 
-### 6.4 — Responsiveness and accessibility
+The previous public website address redirects permanently to the current production website.
 
-Validate touch navigation, keyboard use, screen-reader labels, reduced motion, text readability, focus visibility, and overflow on representative desktop and mobile sizes.
+## Known limitations
 
-### 6.5 — Errors, outages, and stale data
+The current release has several documented boundaries:
 
-Verify clear offline/indexer-lag states, bounded retries, rate-limit handling, stale-data labels, preservation of last-valid data, and recovery after connectivity returns.
+- Transaction discovery returns up to 50 indexed Cosmos sender transactions per delegator, rather than complete account history.
+- Delegations use a 60-second refresh threshold. Transaction lists and selected details use session caches without expiration.
+- Cached clusters do not provide comprehensive freshness indicators.
+- The 100-height signature matrix and the slashing-based uptime percentage represent different observation windows, not lifetime validator performance.
+- Historical Community Pool comparisons depend on available historical state.
+- Non-L1 amounts may retain original denominations.
+- Further transaction-view integration remains pending.
+- WebSocket initialization depends on both Genesis REST and RPC availability through `getNetworkIdentity()`.
+- Explicit heartbeat and silent-feed-stall detection are not implemented.
+- Comprehensive EVM, IBC and unified activity exploration remain pending.
+- Provider availability, rate limits and indexing coverage remain external dependencies.
+- The production JavaScript bundle exceeds Vite's default size-warning threshold.
+- Broader accessibility, browser and real-device verification remains ongoing.
 
-### 6.6 — Security and release readiness
+The product vision documents the architectural and data integrity principles governing these limitations.
 
-Review dependency and build output, browser security policies, public endpoints, logging, and deployment configuration. Keep SSH and administrative interfaces private.
+## Post-v1.0.0 proposals
 
-## Phase 7 — Public release
+The following previously recorded proposals remain subject to individual review and implementation approval.
 
-**Objective:** Publish the reviewed application over HTTPS.
+### Universe search
 
-### 7.1 — Production build
+Search validators, public addresses and transaction hashes. Focus existing Universe objects and retrieve verified relationships on demand.
 
-Generate and verify the Vite production distribution in `dist/`.
-Include both HTML pages, visual assets, and license notices.
+### Wallet exploration
 
-### 7.2 — Public source repository
+Extend Phase 5.2 to support public addresses outside existing validator clusters, using only evidence-backed relationships and temporary representations that can be cleared when exploration is reset.
 
-Maintain the reviewed release on main and ongoing development
-on separate branches. Publish release tags only after approval.
+### Helyx Names
 
-### 7.3 — Cloudflare Workers
+Investigate optional `.gl1` resolution through the existing Helyx Names interface.
 
-Deploy static production files through Cloudflare Workers.
-No dedicated application backend or validator-host exposure is required.
+Keep raw address exploration available, validate ownership, resolution, network identity and freshness, and do not assume automatic correspondence between Cosmos and EVM addresses.
 
-### 7.4 — HTTPS and security policies
+### Activity Log interaction
 
-Verify HTTPS, browser security policies, public API access,
-and production error handling.
+Allow visitors to navigate from verified activity records to related Universe objects.
 
-### 7.5 — External desktop and mobile tests
+### Performance
 
-Verify navigation, layout, WebGL, API availability, WebSocket behavior,
-and recovery after connection changes.
+Evaluate deferred loading, caching, rendering cost and code splitting against measured benefits.
 
-### 7.6 — Monitoring, recovery, and backups
+These proposals do not change the approved development sequence.
 
-Maintain verified recovery copies and document deployment recovery.
-Preserve the previous public address through a tested redirect
-when migrating the website.
+## Maintaining this roadmap
 
-## Delivery milestones
+Update implementation status after code, tests and maintainer review establish the result.
 
-### MVP local — REACHED
-
-The five application sections are operational, including the
-existing MANUAL Universe experience.
-
-### Release candidate v1.0.0 — REACHED
-
-Functional improvements, licensing, legal information, documentation,
-and targeted security checks have been prepared.
-Final automated tests, production build verification, and maintainer publication approval were completed.
-
-### Public release v1.0.0 — REACHED
-
-Published on 2026-11-25 with an MIT-licensed public repository,
-official GitHub release, and Cloudflare Workers production website.
-The previous public address redirects permanently to the new website.
-HTTP access, legal information, license files, and preservation of
-redirect paths and query parameters were verified.
-
-Broader browser, accessibility, performance, and resilience audits
-remain ongoing quality objectives.
-
-### Hybrid Cosmos + EVM track — PLANNED
-
-Preserve the approved development sequence and existing architecture.
-Future integrations require implementation, tests, and approval.
-
-## Required development process
-
-Apply this cycle to each bounded change:
-
-1. Audit the current implementation without changes.
-2. Agree on the technical plan and acceptance criteria.
-3. Implement only the approved scope.
-4. Run the complete automated test suite with `npm test` and the production build with `npm run build`.
-5. Review the diff and check for regressions, unrelated changes, and documentation synchronization.
-6. Obtain explicit user approval before creating a commit.
-7. After approval, synchronize with the authorized GitHub remote and follow the maintainer's recovery-copy procedure as agreed. Do not modify or move external recovery copies without explicit authorization.
-
-Do not commit, push, deploy, or make external blockchain transactions without explicit authorization. Keep development on feature branches and preserve the reviewed stable version on the main branch. The initial release commit and subsequent release merges require explicit maintainer authorization.
-
-## Ongoing roadmap maintenance
-
-- Update this document when a phase is implemented and reviewed; do not mark work complete based only on a plan or partial code.
-- Record the completion commit and relevant verification evidence for completed phases.
-- Keep unresolved API behavior, coverage boundaries, and architecture decisions visible.
-- Reassess dependencies and milestone scope when new evidence changes the plan; record scope changes explicitly rather than silently rewriting approved work.
-- Update the baseline, status table, test counts, and known limitations in the same change as the code. The full-suite command is `npm test`; the build command is `npm run build`.
-- Add regression tests from real provider payloads when behavior depends on provider-specific event attributes, and state when a fixture is synthetic.
-- Keep GL1X API/link references tied to the audited canonical base (`https://explorer.genesisl1.org`, deprecated and not used on the website); do not invent routes or promote a GL1X capability to an Ocean implementation without code, tests and approval.
-- Do not add a local indexer or database as part of the hybrid direction.
+Record meaningful verification evidence and unresolved limitations. Keep development priorities aligned with the [product vision](PRODUCT_VISION.md) and follow the [development guidelines](../AGENTS.md).
