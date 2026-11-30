@@ -1,6 +1,8 @@
-# Genesis Ocean — Product Vision
+# Product vision
 
-## 1. A living network
+<a id="1-a-living-network"></a>
+
+## A living network
 
 A blockchain is more than a sequence of blocks and transactions. It is a network of participants, relationships and activity that evolves over time.
 
@@ -10,7 +12,9 @@ The purpose is not to replace traditional blockchain explorers, but to make the 
 
 Created by Helyx, Genesis Ocean is an independent, open-source project built around simplicity, transparency and reliable data.
 
-## 2. Design principles
+<a id="2-design-principles"></a>
+
+## Design principles
 
 - **Truth before spectacle.** Every representation of blockchain activity must be supported by evidence.
 - **Exploration without barriers.** Visitors should be able to explore the network without connecting a wallet or creating an account.
@@ -19,7 +23,9 @@ Created by Helyx, Genesis Ocean is an independent, open-source project built aro
 - **Independence.** Complement other ecosystem applications without reproducing their interfaces.
 - **Accessibility.** Improve readability, navigation and interaction across devices and different accessibility needs.
 
-## 3. The Ocean experience
+<a id="3-the-ocean-experience"></a>
+
+## The Ocean experience
 
 Genesis Ocean is organized around five complementary sections.
 
@@ -99,7 +105,9 @@ This section introduces the independent Helyx validator, its infrastructure and 
 
 Public validator information is loaded from GL1X on demand when the section becomes visible. It includes moniker, status, stake, commission and delegator count. Stale or unconfirmed snapshot freshness is disclosed; failed requests display unavailable information. Validator stake and voting power must remain distinct, and unavailable metrics must never be fabricated.
 
-## 4. Operating modes
+<a id="4-operating-modes"></a>
+
+## Operating modes
 
 The Universe is designed around three complementary exploration modes.
 
@@ -133,7 +141,9 @@ Event ingestion must remain independent of the selected presentation mode.
 
 Coordination between the three modes remains planned.
 
-## 5. Architecture
+<a id="5-architecture"></a>
+
+## Architecture
 
 Genesis Ocean is a client-side application built with JavaScript ES modules, Three.js, CSS and Vite.
 
@@ -187,7 +197,9 @@ Reopening a cached transaction cluster does not automatically request fresh tran
 
 Cached information must not be represented as newly observed blockchain activity.
 
-## 6. Data integrity
+<a id="6-data-integrity"></a>
+
+## Data integrity
 
 The visual experience depends on reliable interpretation of blockchain evidence.
 
@@ -242,7 +254,9 @@ Transaction availability is distinct from operation confirmation.
 
 The unit-tested presentation contract distinguishes `not-loaded`, `loading`, `available`, `stale`, `unavailable` and `error` states. Its remaining integration and coverage limitations are recorded in the development roadmap.
 
-## 7. Visual identity
+<a id="7-visual-identity"></a>
+
+## Visual identity
 
 The Ocean's visual language combines a dark environment, celestial geometry and restrained illumination.
 
@@ -270,7 +284,9 @@ The established footer signature is:
 
 © 2026 Helyx · MIT Licensed · GitHub · Legal & Transparency
 
-## 8. Cosmos and EVM interoperability
+<a id="8-cosmos-and-evm-interoperability"></a>
+
+## Cosmos and EVM interoperability
 
 Genesis Ocean is currently Cosmos-first.
 
@@ -286,7 +302,9 @@ Transaction and Helyx validator links already exist in the application. Further 
 
 All integrations should remain lazy, bounded and independent of a dedicated local indexer.
 
-## 9. Product direction
+<a id="9-product-direction"></a>
+
+## Product direction
 
 Future development follows the priorities established in the [roadmap](ROADMAP.md), preserving the Ocean's character while expanding what visitors can discover and understand.
 

@@ -1,4 +1,4 @@
-# Genesis Ocean — Roadmap
+# Roadmap
 
 Genesis Ocean evolves incrementally, expanding the exploration experience while preserving its visual identity, independence and commitment to reliable blockchain data.
 
@@ -46,11 +46,15 @@ The approved development order remains:
 7. Develop wallet exploration (5.2), including the applicable discovery work (4.7).
 8. Develop the Activity Log (5.4).
 
-Existing phase identifiers remain unchanged. Hybrid integration milestones complement this sequence without independently reordering or expanding it. Any change to dependencies or approved scope requires maintainer review.
+The identifiers below preserve the approved development sequence and its cross-references. Hybrid integration milestones complement this sequence without independently reordering or expanding it. Any change to dependencies or approved scope requires maintainer review.
 
-## Phase 4 — Data intelligence
+<a id="phase-4--data-intelligence"></a>
 
-### 4.1 — GL1X HTTP client
+## Data intelligence (Phase 4)
+
+<a id="41--gl1x-http-client"></a>
+
+### GL1X HTTP client (4.1)
 
 **Complete.**
 
@@ -58,7 +62,9 @@ The existing client supports validated responses, pagination, caching, stale las
 
 Preserve its implementation and regression tests.
 
-### 4.2 — Cosmos transaction normalizer
+<a id="42--cosmos-transaction-normalizer"></a>
+
+### Cosmos transaction normalizer (4.2)
 
 **Partially implemented.**
 
@@ -68,7 +74,9 @@ Redelegation normalization uses evidence associated with the corresponding messa
 
 Extend operation coverage using verified provider payloads and negative test cases. Earlier adapter fixtures include a synthetic `delegator` event attribute and do not establish coverage of the production shape by themselves.
 
-### 4.3 — Cosmos data integration
+<a id="43--cosmos-data-integration"></a>
+
+### Cosmos data integration (4.3)
 
 **Partially complete. Related milestones: H1, H4 and 5.1.**
 
@@ -82,7 +90,9 @@ Remaining work:
 
 Any fallback strategy requires separate approval. Silent provider substitution remains outside the approved scope.
 
-### 4.4 — Cosmos activity pipeline
+<a id="44--cosmos-activity-pipeline"></a>
+
+### Cosmos activity pipeline (4.4)
 
 Develop reliable activity retrieval with bounded pagination, cursor validation, deduplication and refresh policies.
 
@@ -90,7 +100,9 @@ Verify incoming and outgoing activity coverage before describing results as acco
 
 Preserve source information and distinguish current, cached and incomplete records.
 
-### 4.5 — EVM activity integration
+<a id="45--evm-activity-integration"></a>
+
+### EVM activity integration (4.5)
 
 **Planned. Related milestone: H5.**
 
@@ -100,7 +112,9 @@ Preserve receipt status, chain identity, revert information, log indices, token 
 
 Load details on demand and verify indexing coverage. Resolve related Cosmos and EVM transaction identities before combining or displaying records.
 
-### 4.6 — Unified activity model
+<a id="46--unified-activity-model"></a>
+
+### Unified activity model (4.6)
 
 **Planned.**
 
@@ -110,7 +124,9 @@ Preserve original transaction identities, participants, operation states, source
 
 The GL1X unified API remains an investigated source, not a current application dependency.
 
-### 4.7 — Wallet discovery
+<a id="47--wallet-discovery"></a>
+
+### Wallet discovery (4.7)
 
 Define supported public address lookup and provider-indexed account history.
 
@@ -118,7 +134,9 @@ Document discovery limits and historical coverage. Do not claim exhaustive walle
 
 No dedicated indexer or database is planned.
 
-### 4.8 — Operation classification
+<a id="48--operation-classification"></a>
+
+### Operation classification (4.8)
 
 Extend evidence-based classification of transfers, staking, IBC, bridge and wrapping operations.
 
@@ -126,9 +144,13 @@ Keep transaction execution, operation initiation, scheduled completion and remot
 
 Cross-chain completion requires destination-chain evidence.
 
-## Phase 5 — Visual exploration
+<a id="phase-5--visual-exploration"></a>
 
-### 5.1 — Universe
+## Visual exploration (Phase 5)
+
+<a id="51--universe"></a>
+
+### Universe (5.1)
 
 **Operational; further integration pending.**
 
@@ -138,7 +160,9 @@ Selected transaction details are integrated with the Cosmos adapter.
 
 Complete the remaining transaction presentation work under H1 and H4 without disrupting existing rendering, selection or navigation behavior.
 
-### 5.2 — Wallets
+<a id="52--wallets"></a>
+
+### Wallets (5.2)
 
 **Planned.**
 
@@ -146,7 +170,9 @@ Explore public Cosmos and EVM addresses, balances, delegations and available acc
 
 Keep coverage and freshness explicit. Wallet exploration must remain read-only and independent of wallet connections.
 
-### 5.3 — LIVE
+<a id="53--live"></a>
+
+### LIVE (5.3)
 
 **Planned.**
 
@@ -154,19 +180,25 @@ Represent received and validated blockchain activity using the data pipeline est
 
 Block notifications trigger data retrieval but do not independently establish transaction activity.
 
-### 5.4 — Activity Log
+<a id="54--activity-log"></a>
+
+### Activity Log (5.4)
 
 **Planned.**
 
 Provide chronological, filterable records of verified network activity, with source information, operation status and contextual transaction links.
 
-### 5.5 — Bridge & Wrapping
+<a id="55--bridge--wrapping"></a>
+
+### Bridge & Wrapping (5.5)
 
 **Planned.**
 
 Represent verified cross-chain and wrapped-asset operations, preserving separate source and destination states.
 
-### 5.6 — AUTO
+<a id="56--auto"></a>
+
+### AUTO (5.6)
 
 **Planned.**
 
@@ -174,7 +206,9 @@ Introduce autonomous visual exploration through camera movement and highlights.
 
 Preserve the distinction between presentation animations and real network activity.
 
-### 5.7 — Mode integration
+<a id="57--mode-integration"></a>
+
+### Mode integration (5.7)
 
 **Planned.**
 
@@ -182,7 +216,9 @@ Integrate MANUAL, AUTO and LIVE according to the behavioral requirements in the 
 
 Keep MANUAL as the default and preserve independent LIVE event ingestion.
 
-## Hybrid Cosmos and EVM milestones
+<a id="hybrid-cosmos-and-evm-milestones"></a>
+
+## Hybrid Cosmos and EVM integration
 
 These milestones describe the existing integration direction within the approved architecture. Pending milestones require individual implementation approval.
 
@@ -195,7 +231,9 @@ These milestones describe the existing integration direction within the approved
 | H5 | EVM integration | Planned |
 | H6 | Further ecosystem data integration | Planned |
 
-### H1 — Transaction presentation contract
+<a id="h1--transaction-presentation-contract"></a>
+
+### Transaction presentation contract (H1)
 
 Preserve `transaction-view.js` and its existing tests.
 
@@ -213,7 +251,9 @@ Detail availability must never be interpreted as operation confirmation.
 
 H1 does not authorize application integration independently of H4.
 
-### H2 — Contextual GL1X links
+<a id="h2--contextual-gl1x-links"></a>
+
+### Contextual GL1X links (H2)
 
 Transaction and Helyx validator links already exist using `https://gl1x.com`.
 
@@ -221,7 +261,9 @@ Evaluate further contextual destinations for addresses, validators, blocks and C
 
 Verify routes and identifiers. Preserve secure external-link attributes and existing visual behavior.
 
-### H3 — Community Pool
+<a id="h3--community-pool"></a>
+
+### Community Pool (H3)
 
 **Implemented.**
 
@@ -236,23 +278,31 @@ Technical references:
 
 Records without identifiable spending messages cannot always be attributed to the Community Pool.
 
-### H4 — Cosmos visual integration
+<a id="h4--cosmos-visual-integration"></a>
+
+### Cosmos visual integration (H4)
 
 Complete Phase 4.3 and 5.1 integration after resolving H1 limitations.
 
 Preserve Genesis LCD transaction discovery, existing normalization and lazy detail loading.
 
-### H5 — EVM integration
+<a id="h5--evm-integration"></a>
+
+### EVM integration (H5)
 
 Follow Phase 4.5 using the existing GL1X client and a separate EVM model.
 
 Adding EVM spheres requires an approved discovery model and product decision.
 
-### H6 — Further integration
+<a id="h6--further-integration"></a>
+
+### Further integration (H6)
 
 After the preceding milestones are reviewed and approved, evaluate the existing scope for IBC transfers, enriched validator information, governance, combined account views and additional network metrics.
 
-## Phase 6 — Product quality
+<a id="phase-6--product-quality"></a>
+
+## Product quality (Phase 6)
 
 | Phase | Focus |
 |---|---|
@@ -269,7 +319,9 @@ Priorities include browser verification, real-device testing, keyboard navigatio
 
 Performance objectives include smooth mobile rendering, a sustained 60 FPS target where hardware permits, and Lighthouse performance and accessibility scores above 90. These are aspirational evaluation targets, not verified benchmarks or release requirements.
 
-## Phase 7 — Release and maintenance
+<a id="phase-7--release-and-maintenance"></a>
+
+## Release and maintenance (Phase 7)
 
 The first public release is complete. Release maintenance continues through the existing delivery process.
 

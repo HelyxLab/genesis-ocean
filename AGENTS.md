@@ -1,17 +1,23 @@
-# Genesis Ocean — Development Guidelines
+# Repository instructions
 
 Genesis Ocean is an independent visual explorer for Genesis L1, created and maintained by Helyx.
 
-Preserve its identity, simplicity, performance and commitment to reliable blockchain data.
+Keep implementation, validation and release readiness aligned with the [roadmap](docs/ROADMAP.md).
 
-## Project principles
+## Engineering principles
+
+Prioritize correctness, security, simplicity and maintainability. Prefer small, focused changes supported by reproducible evidence. Avoid speculative features, premature abstractions and unnecessary dependencies.
+
+Maintain a coherent identity across the software, documentation, repository structure, visual presentation and public communication. Use clear, concise technical English. Preserve historical evidence without carrying temporary planning identifiers into public-facing documentation.
+
+Respect the authorized task scope. Do not publish, deploy, push changes, submit new releases or modify other repositories without explicit authorization. Do not introduce paid services or use paid resources without approval.
+
+## Project boundaries
 
 - Keep the application in English, responsive and accessible.
 - Preserve the established visual identity and working features.
-- Prefer simple solutions and avoid unnecessary dependencies.
 - Keep the application read-only and independent of wallet connections.
 - Maintain the client-side architecture without a dedicated backend or indexer.
-- Follow the approved development sequence in [ROADMAP.md](docs/ROADMAP.md).
 
 ## Data integrity
 
@@ -66,9 +72,8 @@ Review the final diff with `git diff --check` and `git status --short`. Report c
 
 Implementation claims must be supported by code and appropriate verification.
 
-## Documentation and editorial quality
+## Documentation
 
-- Write clear, natural and concise English.
 - Give every document and file a defined purpose.
 - Keep README focused on the product and its use.
 - Record architectural decisions in the product vision.
@@ -90,3 +95,5 @@ Implementation claims must be supported by code and appropriate verification.
 The official repository is `HelyxLab/genesis-ocean`.
 
 Production releases use the Vite static build deployed through Cloudflare Workers.
+
+Documentation-only changes must not modify production assets or release packages.
