@@ -109,7 +109,6 @@ See the [roadmap](docs/ROADMAP.md) for implementation status, remaining work and
 
 - [Product vision](docs/PRODUCT_VISION.md)
 - [Roadmap](docs/ROADMAP.md)
-- [Repository instructions](AGENTS.md)
 - [Legal and transparency](legal.html)
 
 Contributions should preserve the existing architecture, visual identity and data integrity principles. Include relevant regression tests and pass the complete test suite and production build.

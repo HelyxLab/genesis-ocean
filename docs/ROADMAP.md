@@ -388,4 +388,4 @@ These proposals do not change the approved development sequence.
 
 Update implementation status after code, tests and maintainer review establish the result.
 
-Record meaningful verification evidence and unresolved limitations. Keep development priorities aligned with the [product vision](PRODUCT_VISION.md) and follow the [development guidelines](../AGENTS.md).
+Record meaningful verification evidence and unresolved limitations. Keep development priorities aligned with the [product vision](PRODUCT_VISION.md).
