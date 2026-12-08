@@ -99,6 +99,8 @@ Its purpose is discovery, not replication of external products.
 
 Preserve verified destinations, accessible cards and category filtering. External application availability remains outside Ocean's control.
 
+The [Ecosystem Registry](ECOSYSTEM_REGISTRY.md) is a versioned static JSON catalog. The build generates Apps cards and filters from it and includes the same JSON for reuse by other consumers.
+
 ### Helyx
 
 This section introduces the independent Helyx validator, its infrastructure and ecosystem initiatives.

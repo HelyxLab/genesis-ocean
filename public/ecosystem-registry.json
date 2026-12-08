@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "explore",
+      "label": "Explore"
+    },
+    {
+      "id": "wallets",
+      "label": "Wallets & Staking"
+    },
+    {
+      "id": "defi",
+      "label": "DeFi & IBC"
+    },
+    {
+      "id": "dapps-science",
+      "label": "DApps & Science"
+    },
+    {
+      "id": "network-tools",
+      "label": "Network Tools"
+    },
+    {
+      "id": "dev",
+      "label": "Developer Tools"
+    },
+    {
+      "id": "ecosystem",
+      "label": "Ecosystem"
+    }
+  ],
+  "entries": [
+    {
+      "id": "gl1x-explorer",
+      "name": "GL1X Explorer",
+      "category": "explore",
+      "badge": "Explorer & Science",
+      "description": "Open-source explorer and bioinformatics analysis suite indexing Genesis L1 Cosmos and EVM transactions with scientific data queries.",
+      "endpoint": "gl1x.com",
+      "url": "https://gl1x.com",
+      "icon": [
+        { "tag": "path", "d": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" },
+        { "tag": "polyline", "points": "3.27 6.96 12 12.01 20.73 6.96" },
+        { "tag": "line", "x1": "12", "y1": "22.08", "x2": "12", "y2": "12" }
+      ]
+    },
+    {
+      "id": "helyx-names",
+      "name": "Helyx Names",
+      "category": "ecosystem",
+      "badge": ".gl1 Names",
+      "description": "Register .gl1 names and resolve names or addresses on Genesis L1 EVM.",
+      "endpoint": "helyxnames.helyxlab.workers.dev",
+      "url": "https://helyxnames.helyxlab.workers.dev/",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "5", "width": "18", "height": "14", "rx": "2" },
+        { "tag": "path", "d": "M8 14v-4m0 2h4m0-2v4m3 0h.01" }
+      ]
+    },
+    {
+      "id": "unmask-crypto",
+      "name": "Unmask Crypto",
+      "category": "explore",
+      "badge": "Chain Analytics",
+      "description": "Explore L1 and wL1 trades, staking flows, and wallet activity across Genesis L1 and Base.",
+      "endpoint": "unmaskcrypto.io",
+      "url": "https://unmaskcrypto.io/",
+      "icon": [
+        { "tag": "path", "d": "M3 3v18h18M7 15l4-4 3 2 5-6" }
+      ]
+    },
+    {
+      "id": "gl1x-chess",
+      "name": "GL1X Chess",
+      "category": "dapps-science",
+      "badge": "On-Chain Game",
+      "description": "Play chess against a neural network stored on Genesis L1. No wallet required.",
+      "endpoint": "gl1x.com/dapps/chess",
+      "url": "https://gl1x.com/dapps/chess",
+      "icon": [
+        { "tag": "path", "d": "M5 21h14M7 17h10l-2-5 2-3-2-3h-3l-3 3-2 1 1 3 3-1-2 5" }
+      ]
+    },
+    {
+      "id": "gl1x-api-reference",
+      "name": "GL1X API Reference",
+      "category": "dev",
+      "badge": "Explorer API",
+      "description": "Browse endpoint documentation for GL1X ledger, governance, and developer data.",
+      "endpoint": "gl1x.com/api-reference",
+      "url": "https://gl1x.com/api-reference",
+      "icon": [
+        { "tag": "path", "d": "m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16" }
+      ]
+    },
+    {
+      "id": "gl1x-mcp",
+      "name": "GL1X MCP",
+      "category": "dev",
+      "badge": "AI Connector",
+      "description": "Connect an MCP-compatible client to read-only Genesis L1 data and GL1X tools.",
+      "endpoint": "gl1x.com/dapps/mcp",
+      "url": "https://gl1x.com/dapps/mcp",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "9", "width": "6", "height": "6", "rx": "1" },
+        { "tag": "rect", "x": "15", "y": "3", "width": "6", "height": "6", "rx": "1" },
+        { "tag": "rect", "x": "15", "y": "15", "width": "6", "height": "6", "rx": "1" },
+        { "tag": "path", "d": "M9 12h3m0-6h3m-3 12h3M12 6v12" }
+      ]
+    },
+    {
+      "id": "gl1x-molnft-search",
+      "name": "GL1X MolNFT Search",
+      "category": "dapps-science",
+      "badge": "Molecular Search",
+      "description": "Find indexed MolNFT records by PDB ID, UniProt accession, title, or sequence.",
+      "endpoint": "gl1x.com/bio/search",
+      "url": "https://gl1x.com/bio/search",
+      "icon": [
+        { "tag": "circle", "cx": "10", "cy": "10", "r": "6" },
+        { "tag": "path", "d": "m14.5 14.5 5 5M7 10h6m-3-3v6" }
+      ]
+    },
+    {
+      "id": "gl1x-ibc-transfers",
+      "name": "GL1X IBC Transfers",
+      "category": "defi",
+      "badge": "Transfer History",
+      "description": "Inspect indexed inbound and outbound IBC transfers on Genesis L1.",
+      "endpoint": "gl1x.com/ibc-transfers",
+      "url": "https://gl1x.com/ibc-transfers",
+      "icon": [
+        { "tag": "path", "d": "M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" }
+      ]
+    },
+    {
+      "id": "gl1x-docs",
+      "name": "GL1X Documentation",
+      "category": "dev",
+      "badge": "Developer Guides",
+      "description": "Read guides to the explorer architecture, indexing, data provenance, and developer tools.",
+      "endpoint": "gl1x.com/docs",
+      "url": "https://gl1x.com/docs",
+      "icon": [
+        { "tag": "path", "d": "M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zm16 0h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z" }
+      ]
+    },
+    {
+      "id": "genesis-staking",
+      "name": "Genesis L1 Staking",
+      "category": "wallets",
+      "badge": "Staking Portal",
+      "description": "Official non-custodial staking interface to delegate native L1 coins, redelegate between validators, and claim rewards.",
+      "endpoint": "genesisl1.com/stake.html",
+      "url": "https://genesisl1.com/stake.html",
+      "icon": [
+        { "tag": "path", "d": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }
+      ]
+    },
+    {
+      "id": "keplr-wallet",
+      "name": "Keplr Wallet",
+      "category": "wallets",
+      "badge": "Cosmos Wallet",
+      "description": "Leading Cosmos interchain wallet supporting Genesis L1 native accounts, staking delegation, and IBC transfers.",
+      "endpoint": "keplr.app",
+      "url": "https://www.keplr.app",
+      "icon": [
+        { "tag": "rect", "x": "2", "y": "4", "width": "20", "height": "16", "rx": "2" },
+        { "tag": "line", "x1": "2", "y1": "10", "x2": "22", "y2": "10" },
+        { "tag": "circle", "cx": "16", "cy": "15", "r": "1" }
+      ]
+    },
+    {
+      "id": "metamask-wallet",
+      "name": "MetaMask",
+      "category": "wallets",
+      "badge": "EVM Wallet",
+      "description": "Web3 browser wallet compatible with Genesis L1 EVM via Chain ID 29 and the official JSON-RPC endpoint.",
+      "endpoint": "metamask.com",
+      "url": "https://metamask.com/",
+      "icon": [
+        { "tag": "polygon", "points": "12 2 2 7 12 12 22 7 12 2" },
+        { "tag": "polyline", "points": "2 17 12 22 22 17" },
+        { "tag": "polyline", "points": "2 12 12 17 22 12" }
+      ]
+    },
+    {
+      "id": "osmosis-dex",
+      "name": "Osmosis DEX & Bridge",
+      "category": "defi",
+      "badge": "IBC Liquidity",
+      "description": "Interchain decentralized exchange and IBC bridge connecting Genesis L1 (channel-1) with the broader Cosmos ecosystem.",
+      "endpoint": "app.osmosis.zone",
+      "url": "https://app.osmosis.zone",
+      "linkLabel": "Open Osmosis DEX in a new tab",
+      "icon": [
+        { "tag": "polyline", "points": "16 3 21 3 21 8" },
+        { "tag": "line", "x1": "4", "y1": "20", "x2": "21", "y2": "3" },
+        { "tag": "polyline", "points": "21 16 21 21 16 21" },
+        { "tag": "line", "x1": "15", "y1": "15", "x2": "21", "y2": "21" },
+        { "tag": "line", "x1": "4", "y1": "4", "x2": "9", "y2": "9" }
+      ]
+    },
+    {
+      "id": "chainlist-genesis",
+      "name": "Chainlist Genesis L1",
+      "category": "dev",
+      "badge": "Network Config",
+      "description": "Verified EVM network profile to connect MetaMask and other Web3 wallets to Genesis L1 (Chain ID 29) with one click.",
+      "endpoint": "chainlist.org/chain/29",
+      "url": "https://chainlist.org/chain/29",
+      "linkLabel": "Open Chainlist Genesis L1 profile in a new tab",
+      "icon": [
+        { "tag": "path", "d": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" },
+        { "tag": "path", "d": "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" }
+      ]
+    },
+    {
+      "id": "genesis-evm-rpc",
+      "name": "Genesis EVM JSON-RPC",
+      "category": "dev",
+      "badge": "EVM RPC",
+      "description": "Public Genesis L1 EVM endpoint. Use JSON-RPC POST requests from an Ethereum client.",
+      "endpoint": "rpc.genesisl1.org",
+      "url": "https://rpc.genesisl1.org",
+      "linkLabel": "Open Genesis EVM RPC in a new tab",
+      "icon": [
+        { "tag": "polyline", "points": "4 17 10 11 4 5" },
+        { "tag": "line", "x1": "12", "y1": "19", "x2": "20", "y2": "19" }
+      ]
+    },
+    {
+      "id": "cosmos-rest-lcd",
+      "name": "Cosmos REST API (LCD)",
+      "category": "dev",
+      "badge": "Cosmos REST",
+      "description": "Swagger interface for the Genesis L1 Cosmos REST API, including staking, bank supply, and governance queries.",
+      "endpoint": "1317.genesisl1.org/swagger/",
+      "url": "https://1317.genesisl1.org/swagger/",
+      "linkLabel": "Open Cosmos REST API documentation in a new tab",
+      "icon": [
+        { "tag": "rect", "x": "2", "y": "2", "width": "20", "height": "8", "rx": "2", "ry": "2" },
+        { "tag": "rect", "x": "2", "y": "14", "width": "20", "height": "8", "rx": "2", "ry": "2" },
+        { "tag": "line", "x1": "6", "y1": "6", "x2": "6.01", "y2": "6" },
+        { "tag": "line", "x1": "6", "y1": "18", "x2": "6.01", "y2": "18" }
+      ]
+    },
+    {
+      "id": "tendermint-consensus-rpc",
+      "name": "Tendermint Consensus RPC",
+      "category": "dev",
+      "badge": "Consensus RPC",
+      "description": "Direct Tendermint RPC (:26657) and WebSocket (/websocket) for real-time block streaming and validator consensus queries.",
+      "endpoint": "26657.genesisl1.org",
+      "url": "https://26657.genesisl1.org",
+      "linkLabel": "Open Tendermint RPC in a new tab",
+      "icon": [
+        { "tag": "polyline", "points": "22 12 18 12 15 21 9 3 6 12 2 12" }
+      ]
+    },
+    {
+      "id": "genesis-portal",
+      "name": "Genesis L1 Ecosystem Portal",
+      "category": "ecosystem",
+      "badge": "Official Portal",
+      "description": "Official directory of Genesis L1 applications, protocols, and public infrastructure.",
+      "endpoint": "genesisl1.com/ecosystem.html",
+      "url": "https://genesisl1.com/ecosystem.html",
+      "linkLabel": "Open Genesis L1 Portal in a new tab",
+      "icon": [
+        { "tag": "circle", "cx": "12", "cy": "12", "r": "10" },
+        { "tag": "line", "x1": "2", "y1": "12", "x2": "22", "y2": "12" },
+        { "tag": "path", "d": "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }
+      ]
+    },
+    {
+      "id": "gl1f-ml-studio",
+      "name": "GL1F Crypto",
+      "category": "ecosystem",
+      "badge": "AI & DeSci",
+      "description": "Build and backtest crypto-market models in the browser and publish them on Genesis L1.",
+      "endpoint": "crypto.gl1f.com",
+      "url": "https://crypto.gl1f.com",
+      "icon": [
+        { "tag": "rect", "x": "4", "y": "4", "width": "16", "height": "16", "rx": "2" },
+        { "tag": "rect", "x": "9", "y": "9", "width": "6", "height": "6" },
+        { "tag": "line", "x1": "9", "y1": "1", "x2": "9", "y2": "4" },
+        { "tag": "line", "x1": "15", "y1": "1", "x2": "15", "y2": "4" },
+        { "tag": "line", "x1": "9", "y1": "20", "x2": "9", "y2": "23" },
+        { "tag": "line", "x1": "15", "y1": "20", "x2": "15", "y2": "23" },
+        { "tag": "line", "x1": "20", "y1": "9", "x2": "23", "y2": "9" },
+        { "tag": "line", "x1": "20", "y1": "14", "x2": "23", "y2": "14" },
+        { "tag": "line", "x1": "1", "y1": "9", "x2": "4", "y2": "9" },
+        { "tag": "line", "x1": "1", "y1": "14", "x2": "4", "y2": "14" }
+      ]
+    },
+    {
+      "id": "l1coin-web3desk",
+      "name": "L1coin Web3Desk",
+      "category": "explore",
+      "badge": "Network Desk",
+      "description": "Non-custodial Web3 desk for L1 Coin on GenesisL1 with supply, staking, governance, bridge, IBC, and ledger exploration tools.",
+      "endpoint": "l1coin.com",
+      "url": "https://l1coin.com",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "3", "width": "18", "height": "18", "rx": "2" },
+        { "tag": "path", "d": "M9 3v18" },
+        { "tag": "path", "d": "M3 9h18" }
+      ]
+    },
+    {
+      "id": "genesisl1-forest",
+      "name": "GenesisL1 Forest (GL1F)",
+      "category": "dapps-science",
+      "badge": "AI Studio",
+      "description": "Browser-based decentralized AI studio for training GBDT models and minting them as on-chain Model NFTs on GenesisL1.",
+      "endpoint": "gl1f.com",
+      "url": "https://gl1f.com",
+      "linkLabel": "Open GenesisL1 Forest in a new tab",
+      "icon": [
+        { "tag": "path", "d": "M12 22s-8-4-8-10V5l8-3 8 3v7c0 6-8 10-8 10z" }
+      ]
+    },
+    {
+      "id": "molnft",
+      "name": "MolNFT",
+      "category": "dapps-science",
+      "badge": "Molecular Data",
+      "description": "Molecular structures published as ERC-721 NFTs on GenesisL1, with on-chain storage and decentralized scientific data access.",
+      "endpoint": "app.molnft.org",
+      "url": "https://app.molnft.org",
+      "icon": [
+        { "tag": "circle", "cx": "12", "cy": "12", "r": "10" },
+        { "tag": "path", "d": "M8 12h8" },
+        { "tag": "path", "d": "M12 8v8" }
+      ]
+    },
+    {
+      "id": "cipnft",
+      "name": "CIPNFT",
+      "category": "dapps-science",
+      "badge": "Encrypted IP",
+      "description": "Browser-only protocol for encrypting sensitive data locally and minting it as an on-chain NFT on GenesisL1.",
+      "endpoint": "cipnft.com",
+      "url": "https://cipnft.com",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "11", "width": "18", "height": "11", "rx": "2" },
+        { "tag": "path", "d": "M7 11V7a5 5 0 0 1 10 0v4" }
+      ]
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "category": "dapps-science",
+      "badge": "Search Clustering",
+      "description": "Open-source search results clustering engine that turns searches into zoomable topic maps in the browser.",
+      "endpoint": "genesisl1.com/broccoli.html",
+      "url": "https://genesisl1.com/broccoli.html",
+      "icon": [
+        { "tag": "circle", "cx": "12", "cy": "12", "r": "3" },
+        { "tag": "path", "d": "M12 2v3" },
+        { "tag": "path", "d": "M12 19v3" },
+        { "tag": "path", "d": "M4.22 4.22l2.12 2.12" },
+        { "tag": "path", "d": "M17.66 17.66l2.12 2.12" },
+        { "tag": "path", "d": "M2 12h3" },
+        { "tag": "path", "d": "M19 12h3" }
+      ]
+    },
+    {
+      "id": "genesisl1-governance",
+      "name": "GenesisL1 Governance",
+      "category": "network-tools",
+      "badge": "Governance",
+      "description": "Public interface for inspecting GenesisL1 governance proposals, deposits, and voting with bonded L1.",
+      "endpoint": "genesisl1.com/gov.html",
+      "url": "https://genesisl1.com/gov.html",
+      "icon": [
+        { "tag": "path", "d": "M12 3l7 4v5c0 5-3.5 9-7 9s-7-4-7-9V7l7-4z" }
+      ]
+    },
+    {
+      "id": "genesisl1-bridge",
+      "name": "GenesisL1 Bridge",
+      "category": "network-tools",
+      "badge": "Experimental Bridge",
+      "description": "Community bridge interface for moving wrapped L1 between GenesisL1 and Base.",
+      "endpoint": "genesisl1.com/bridge.html",
+      "url": "https://genesisl1.com/bridge.html",
+      "icon": [
+        { "tag": "path", "d": "M4 12h16" },
+        { "tag": "path", "d": "M10 6l-6 6 6 6" },
+        { "tag": "path", "d": "M14 6l6 6-6 6" }
+      ]
+    },
+    {
+      "id": "genesisl1-swap",
+      "name": "GenesisL1 Swap",
+      "category": "network-tools",
+      "badge": "Swap Routes",
+      "description": "Public routes for accessing L1 through Osmosis IBC and a wL1/USDC pool on Base.",
+      "endpoint": "genesisl1.com/swap.html",
+      "url": "https://genesisl1.com/swap.html",
+      "icon": [
+        { "tag": "path", "d": "M7 16V4m0 0L3 8m4-4l4 4" },
+        { "tag": "path", "d": "M17 8v12m0 0l4-4m-4 4l-4-4" }
+      ]
+    }
+  ]
+}

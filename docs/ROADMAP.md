@@ -360,6 +360,10 @@ The product vision documents the architectural and data integrity principles gov
 
 The following previously recorded proposals remain subject to individual review and implementation approval.
 
+### Ecosystem Directory
+
+The Apps build derives the existing directory from a [versioned static registry](ECOSYSTEM_REGISTRY.md). Candidate curation and community submissions through GitHub Issues remain follow-up work.
+
 ### Universe search
 
 Search validators, public addresses and transaction hashes. Focus existing Universe objects and retrieve verified relationships on demand.

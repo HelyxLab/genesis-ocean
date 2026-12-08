@@ -1,81 +1,121 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { APPS_DIRECTORY, VALID_CATEGORIES, initApps } from './apps.js';
+import { renderApps } from '../../scripts/render-apps.mjs';
+import { initApps } from './apps.js';
 
-test('APPS_DIRECTORY contains 27 ecosystem apps and tools', () => {
-  assert.equal(APPS_DIRECTORY.length, 27);
-  assert.ok(Object.isFrozen(APPS_DIRECTORY));
+const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
+const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+
+test('registry v1 preserves 27 entries and the seven category totals', () => {
+  assert.equal(registry.schemaVersion, 1);
+  assert.equal(registry.entries.length, 27);
+  assert.deepEqual(registry.categories.map(({ id }) => id), [
+    'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
+  ]);
+  const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
+  assert.deepEqual(counts, [3, 3, 2, 6, 3, 7, 3]);
 });
 
-test('every directory entry has valid required fields and HTTPS URL', () => {
-  const allowedCategories = new Set(VALID_CATEGORIES.filter((category) => category !== 'all'));
-
-  for (const app of APPS_DIRECTORY) {
-    assert.ok(typeof app.id === 'string' && app.id.length > 0, `Missing id on ${app.name}`);
-    assert.ok(typeof app.name === 'string' && app.name.length > 0, `Missing name on ${app.id}`);
-    assert.ok(allowedCategories.has(app.category), `Invalid category "${app.category}" on ${app.id}`);
-    assert.ok(typeof app.categoryLabel === 'string' && app.categoryLabel.length > 0);
-    assert.ok(typeof app.badge === 'string' && app.badge.length > 0);
-    assert.ok(typeof app.description === 'string' && app.description.length > 15);
-    assert.ok(typeof app.endpoint === 'string' && app.endpoint.length > 0);
-    assert.ok(app.url.startsWith('https://'), `URL must be HTTPS: ${app.url}`);
-    assert.doesNotThrow(() => new URL(app.url), `Invalid URL: ${app.url}`);
-    assert.ok(Object.isFrozen(app));
-  }
-});
-
-test('category distribution matches expected ecosystem domains', () => {
-  const counts = APPS_DIRECTORY.reduce((acc, app) => {
-    acc[app.category] = (acc[app.category] || 0) + 1;
-    return acc;
-  }, {});
-
-  assert.equal(counts.explore, 3);
-  assert.equal(counts.wallets, 3);
-  assert.equal(counts.defi, 2);
-  assert.equal(counts.dev, 7);
-  assert.equal(counts.ecosystem, 3);
-  assert.equal(counts['dapps-science'], 6);
-  assert.equal(counts['network-tools'], 3);
-});
-
-test('static Apps cards and category counts match the JavaScript catalog', () => {
-  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
+test('generated Apps cards, icons, links and counts match the registry in order', () => {
+  const html = renderApps(template, registry);
+  assert.equal(renderApps(template, registry), html);
+  assert.doesNotMatch(template, /data-app-card\b|data-apps-filter=/);
+  assert.doesNotMatch(html, /<!-- ecosystem:/);
   const apps = html.match(/<section\b[^>]*\bdata-view="apps"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(apps, 'Missing Apps section');
-  const textContent = (text) => text?.trim().replaceAll('&amp;', '&');
+  const entities = { amp: '&', lt: '<', gt: '>', quot: '"' };
+  const textContent = (text) => text?.trim().replace(/&(amp|lt|gt|quot);/g, (_, entity) => entities[entity]);
 
-  const filters = [...apps.matchAll(/<button\b[^>]*\bdata-apps-filter="([^"]+)"[^>]*>([^<]*)<span class="apps-filter-count">(\d+)<\/span>/g)];
-  assert.deepEqual(filters.map(([, category]) => category).sort(), [...VALID_CATEGORIES].sort());
-  const labels = new Map();
-  for (const [, category, label, count] of filters) {
-    labels.set(category, textContent(label));
-    const total = APPS_DIRECTORY.filter((app) => category === 'all' || app.category === category).length;
-    assert.equal(Number(count), total, `Incorrect static count for ${category}`);
-  }
+  const filters = [...apps.matchAll(/<button\b[^>]*\bdata-apps-filter="([^"]+)" aria-pressed="(true|false)">([^<]*)<span class="apps-filter-count">(\d+)<\/span>/g)];
+  const expectedFilters = [{ id: 'all', label: 'All' }, ...registry.categories];
+  assert.deepEqual(filters.map(([, id, pressed, label, count]) => ({
+    id, pressed: pressed === 'true', label: textContent(label), count: Number(count),
+  })), expectedFilters.map(({ id, label }) => ({
+    id, label, pressed: id === 'all',
+    count: registry.entries.filter(({ category }) => id === 'all' || id === category).length,
+  })));
 
   const cards = [...apps.matchAll(/<article\b([^>]*\bdata-app-card\b[^>]*)>([\s\S]*?)<\/article>/g)];
-  const directory = cards.map(([, attrs, card]) => {
+  const entries = cards.map(([, attrs, card]) => {
     const id = attrs.match(/\bdata-app-id="([^"]+)"/)?.[1];
     const category = attrs.match(/\bdata-category="([^"]+)"/)?.[1];
     const field = (name) => textContent(card.match(new RegExp(`class="app-card-${name}">([^<]*)<`))?.[1]);
-    const url = card.match(/<a\b[^>]*\bclass="app-card-action"[^>]*\bhref="([^"]+)"/)?.[1];
+    const link = card.match(/<a class="app-card-action" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="([^"]+)">/);
+    assert.ok(link, `Missing accessible external link for ${id}`);
+    const icon = card.match(/class="app-card-icon" aria-hidden="true">\s*<svg[^>]*>([\s\S]*?)<\/svg>/)?.[1];
+    assert.ok(icon, `Missing decorative icon for ${id}`);
     return {
-      id, name: field('title'), category, categoryLabel: labels.get(category),
-      badge: field('badge'), description: field('description'), endpoint: field('endpoint'), url,
+      id, name: field('title'), category, badge: field('badge'),
+      description: field('description'), endpoint: field('endpoint'),
+      url: textContent(link[1]), linkLabel: textContent(link[2]),
+      icon: [...icon.matchAll(/<(\w+) ([^>]+)><\/\1>/g)].map(([, tag, attributes]) => ({
+        tag,
+        ...Object.fromEntries([...attributes.matchAll(/(\w+)="([^"]*)"/g)]
+          .map(([, key, value]) => [key, textContent(value)])),
+      })),
     };
   });
-  assert.deepEqual(directory, APPS_DIRECTORY);
-  assert.equal(new Set(directory.map(({ id }) => id)).size, directory.length, 'Duplicate directory ID');
-  assert.equal(new Set(directory.map(({ url }) => new URL(url).href)).size, directory.length, 'Duplicate directory URL');
+  assert.deepEqual(entries, registry.entries.map(({ id, name, category, badge, description, endpoint, url, linkLabel, icon }) => ({
+    id, name, category, badge, description, endpoint, url, icon,
+    linkLabel: linkLabel ?? `Open ${name} in a new tab`,
+  })));
+
+  const [first, ...rest] = registry.entries;
+  const entriesWithMetadata = [{ ...first, entityType: 'service' }, ...rest];
+  assert.equal(renderApps(template, { ...registry, entries: entriesWithMetadata }), html);
 });
 
-test('APPS_DIRECTORY does not include the deprecated Genesis L1 Explorer destination', () => {
-  for (const app of APPS_DIRECTORY) {
-    assert.notEqual(app.url, 'https://explorer.genesisl1.org');
-    assert.notEqual(app.endpoint, 'explorer.genesisl1.org');
+test('registry rejects unsupported versions, missing fields, duplicate IDs and unresolved categories', () => {
+  assert.throws(() => renderApps(template, { ...registry, schemaVersion: 2 }), /schema version/);
+  assert.throws(() => renderApps(template, { ...registry, entries: [] }), /requires categories and entries/);
+  assert.throws(() => renderApps(template, {
+    ...registry, categories: [...registry.categories, registry.categories[0]],
+  }), /duplicate category/);
+
+  const original = registry.entries[0];
+  for (const [changes, error] of [
+    [{ name: '' }, /nonempty text/],
+    [{ id: registry.entries[1].id }, /duplicate entry ID/],
+    [{ category: 'unknown' }, /unknown category/],
+    [{ category: 'all' }, /unknown category/],
+  ]) {
+    assert.throws(() => renderApps(template, {
+      ...registry, entries: [{ ...original, ...changes }, ...registry.entries.slice(1)],
+    }), error);
   }
+});
+
+test('registry blocks unsafe, duplicate and deprecated destinations', () => {
+  for (const [url, error] of [
+    ['javascript:alert(1)', /public HTTPS URL/],
+    ['https://example.org:invalid', /public HTTPS URL/],
+    ['https://user:password@example.org', /public HTTPS URL/],
+    ['https://GL1X.COM:443/dapps/chess', /duplicate URL/],
+    ['https://explorer.genesisl1.org./old', /deprecated explorer destination/],
+  ]) {
+    assert.throws(() => renderApps(template, {
+      ...registry, entries: [{ ...registry.entries[0], url }, ...registry.entries.slice(1)],
+    }), error);
+  }
+  assert.ok(registry.entries.every(({ endpoint }) => endpoint !== 'explorer.genesisl1.org'));
+});
+
+test('registry escapes text and rejects executable SVG markup', () => {
+  const entry = { ...registry.entries[0], name: '<script>"&</script>' };
+  const html = renderApps(template, { ...registry, entries: [entry] });
+  assert.ok(html.includes('&lt;script&gt;&quot;&amp;&lt;/script&gt;'));
+  assert.doesNotMatch(html, /<script>"&<\/script>/);
+
+  assert.throws(() => renderApps(template, {
+    ...registry, entries: [{ ...entry, icon: [{ tag: 'script' }] }],
+  }), /unsupported SVG shape/);
+  assert.throws(() => renderApps(template, {
+    ...registry, entries: [{ ...entry, icon: [{ tag: 'path', d: 'M0 0', onload: 'alert(1)' }] }],
+  }), /unsupported SVG attribute/);
+  assert.throws(() => renderApps(template, {
+    ...registry, entries: [{ ...entry, icon: [{ tag: 'path' }] }],
+  }), /nonempty text/);
 });
 
 test('initApps returns null safely when container is not found', () => {
