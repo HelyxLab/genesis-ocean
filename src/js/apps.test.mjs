@@ -7,14 +7,38 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 preserves 27 entries and the seven category totals', () => {
+test('registry v1 contains 32 entries across seven categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 27);
+  assert.equal(registry.entries.length, 32);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [3, 3, 2, 6, 3, 7, 3]);
+  assert.deepEqual(counts, [4, 3, 2, 6, 4, 10, 3]);
+});
+
+test('curated listings preserve stable IDs and carry public source references', () => {
+  const expected = [
+    ['liveraven-explorer', 'explore', 'application'],
+    ['community-api', 'dev', 'service'],
+    ['genesisd', 'dev', 'software'],
+    ['phaseflow', 'network-tools', 'application'],
+    ['thirdweb-genesisl1', 'dev', 'external_integration'],
+  ];
+  for (const [id, category, entityType] of expected) {
+    const entry = registry.entries.find((record) => record.id === id);
+    assert.ok(entry, `Missing curated listing for ${id}`);
+    assert.equal(entry.category, category);
+    assert.equal(entry.entityType, entityType);
+    assert.match(entry.verifiedOn, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(entry.sources.length > 0, `Missing sources for ${id}`);
+    for (const { url } of entry.sources) {
+      const source = new URL(url);
+      assert.equal(source.protocol, 'https:');
+      assert.ok(!source.username && !source.password);
+    }
+    assert.equal(entry.media, undefined, `Unexpected external media for ${id}`);
+  }
 });
 
 test('generated Apps cards, icons, links and counts match the registry in order', () => {

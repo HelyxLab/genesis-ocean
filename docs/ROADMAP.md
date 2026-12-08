@@ -362,7 +362,7 @@ The following previously recorded proposals remain subject to individual review 
 
 ### Ecosystem Directory
 
-The Apps build derives the existing directory from a [versioned static registry](ECOSYSTEM_REGISTRY.md). Candidate curation and community submissions through GitHub Issues remain follow-up work.
+The Apps build derives the directory from a [versioned static registry](ECOSYSTEM_REGISTRY.md). Curated additions include public sources and a verification date. Further candidate curation and community submissions through GitHub Issues remain follow-up work.
 
 ### Universe search
 

@@ -26,9 +26,9 @@ Each entry has the following fields. All fields except `linkLabel` are required 
 
 The supported icon shapes are `circle` (`cx`, `cy`, `r`), `line` (`x1`, `y1`, `x2`, `y2`), `path` (`d`), `polygon` and `polyline` (`points`), and `rect` (`x`, `y`, `width`, `height`, with optional `rx` and `ry`). The renderer supplies the shared stroke style. Blank required fields, duplicate identifiers or normalized URLs, unknown categories, deprecated explorer destinations, and unsupported SVG shapes or attributes cause rendering to fail.
 
-## Optional metadata for future curation
+## Optional metadata
 
-The fields below define proposed shapes for optional metadata. The Apps renderer ignores them. Omit fields when their values lack public evidence. Consumers should tolerate additional optional fields within a supported schema version.
+The Apps renderer ignores optional metadata. Use stable IDs and cite public evidence in `sources`. Keep internal research references and curation notes outside the public registry. Omit fields when their values lack public evidence. Consumers should tolerate additional optional fields within a supported schema version.
 
 | Field | Type | Intended use |
 | --- | --- | --- |
