@@ -617,6 +617,102 @@
         { "url": "https://github.com/GenesisL1/genesis-crypto/blob/main/README.md", "label": "Genesis L1 node setup and snapshot reference" }
       ],
       "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "stavr-explorer",
+      "name": "STAVR Genesis L1 Explorer",
+      "category": "explore",
+      "badge": "Chain Explorer",
+      "description": "A third-party Cosmos explorer with a dedicated Genesis L1 dashboard and network configuration details.",
+      "endpoint": "explorer.stavr.tech/Genesisl1",
+      "url": "https://explorer.stavr.tech/Genesisl1",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "5", "width": "18", "height": "14", "rx": "2" },
+        { "tag": "line", "x1": "3", "y1": "9", "x2": "21", "y2": "9" },
+        { "tag": "path", "d": "M7 15h3l2-3 2 4 3-2" }
+      ],
+      "entityType": "external_integration",
+      "sources": [
+        { "url": "https://explorer.stavr.tech/Genesisl1", "label": "STAVR Genesis L1 dashboard and chain details" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "atomscan-genesisl1",
+      "name": "ATOMScan Genesis L1",
+      "category": "explore",
+      "badge": "Cosmos Explorer",
+      "description": "A multi-chain Cosmos explorer with a dedicated Genesis L1 network page.",
+      "endpoint": "atomscan.com/genesisl1",
+      "url": "https://atomscan.com/genesisl1",
+      "icon": [
+        { "tag": "path", "d": "M5 9l7-4 7 4-7 4zM5 13l7 4 7-4M5 17l7 4 7-4" },
+        { "tag": "line", "x1": "12", "y1": "5", "x2": "12", "y2": "9" }
+      ],
+      "entityType": "external_integration",
+      "sources": [
+        { "url": "https://atomscan.com/genesisl1", "label": "ATOMScan Genesis L1 network page" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "pingpub-cosmoscan",
+      "name": "Cosmoscan Genesis L1",
+      "category": "explore",
+      "badge": "Chain Explorer",
+      "description": "The Cosmoscan dashboard for Genesis L1 links to blocks, transactions, validators, and governance proposals.",
+      "endpoint": "cosmoscan.com/genesisl1",
+      "url": "https://cosmoscan.com/genesisl1",
+      "icon": [
+        { "tag": "path", "d": "M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4" },
+        { "tag": "rect", "x": "8", "y": "8", "width": "8", "height": "8", "rx": "1" },
+        { "tag": "line", "x1": "8", "y1": "12", "x2": "16", "y2": "12" }
+      ],
+      "entityType": "external_integration",
+      "sources": [
+        { "url": "https://cosmoscan.com/genesisl1", "label": "Cosmoscan Genesis L1 deployment" },
+        { "url": "https://cosmoscan.com/genesisl1/blocks", "label": "Cosmoscan Genesis L1 block view" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "cosmos-directory-registry",
+      "name": "Cosmos Directory for Genesis L1",
+      "category": "dev",
+      "badge": "Network Metadata",
+      "description": "A hosted profile for Genesis L1 that presents chain metadata from Cosmos Chain Registry alongside endpoint and validator information.",
+      "endpoint": "cosmos.directory/genesisl1",
+      "url": "https://cosmos.directory/genesisl1",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "4", "width": "18", "height": "16", "rx": "2" },
+        { "tag": "path", "d": "M6 8h2m-2 4h2m-2 4h2m3-8h7m-7 4h7m-7 4h7" }
+      ],
+      "entityType": "external_integration",
+      "repository": "https://github.com/eco-stake/cosmos-directory",
+      "sources": [
+        { "url": "https://cosmos.directory/genesisl1", "label": "Cosmos Directory hosted network profile" },
+        { "url": "https://chains.cosmos.directory/genesisl1", "label": "Cosmos Directory chain metadata API" },
+        { "url": "https://github.com/cosmos/chain-registry/blob/master/genesisl1/chain.json", "label": "Upstream Cosmos Chain Registry metadata" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "aviaone-docs",
+      "name": "AviaOne Genesis L1 Documentation",
+      "category": "dev",
+      "badge": "Third-Party Docs",
+      "description": "A third-party guide to Genesis L1 node setup, synchronization, configuration, endpoints, and explorer links.",
+      "endpoint": "aviaone.com/blockchains-service",
+      "url": "https://aviaone.com/blockchains-service/genesisl1-genesis_29-2.html",
+      "icon": [
+        { "tag": "path", "d": "M3 5h5c2 0 4 1 4 3v12c0-2-2-3-4-3H3zm18 0h-5c-2 0-4 1-4 3m9-3v12h-5c-2 0-4 1-4 3" },
+        { "tag": "path", "d": "M6 9h3m-3 4h3m6-4h3m-3 4h3" }
+      ],
+      "entityType": "documentation",
+      "sources": [
+        { "url": "https://aviaone.com/blockchains-service/genesisl1-genesis_29-2.html", "label": "AviaOne Genesis L1 technical reference" }
+      ],
+      "verifiedOn": "2026-12-08"
     }
   ]
 }

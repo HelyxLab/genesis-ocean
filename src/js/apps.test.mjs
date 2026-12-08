@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 37 entries across seven categories', () => {
+test('registry v1 contains 42 entries across seven categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 37);
+  assert.equal(registry.entries.length, 42);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [5, 3, 2, 6, 4, 13, 4]);
+  assert.deepEqual(counts, [8, 3, 2, 6, 4, 15, 4]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -29,6 +29,11 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['anode-services', 'dev', 'documentation'],
     ['lcserve-infra', 'dev', 'service'],
     ['basement', 'dev', 'service'],
+    ['stavr-explorer', 'explore', 'external_integration'],
+    ['atomscan-genesisl1', 'explore', 'external_integration'],
+    ['pingpub-cosmoscan', 'explore', 'external_integration'],
+    ['cosmos-directory-registry', 'dev', 'external_integration'],
+    ['aviaone-docs', 'dev', 'documentation'],
   ];
   for (const [id, category, entityType] of expected) {
     const entry = registry.entries.find((record) => record.id === id);
