@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 32 entries across seven categories', () => {
+test('registry v1 contains 37 entries across seven categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 32);
+  assert.equal(registry.entries.length, 37);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [4, 3, 2, 6, 4, 10, 3]);
+  assert.deepEqual(counts, [5, 3, 2, 6, 4, 13, 4]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -24,6 +24,11 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['genesisd', 'dev', 'software'],
     ['phaseflow', 'network-tools', 'application'],
     ['thirdweb-genesisl1', 'dev', 'external_integration'],
+    ['cipher-nodes', 'ecosystem', 'service'],
+    ['anode', 'explore', 'application'],
+    ['anode-services', 'dev', 'documentation'],
+    ['lcserve-infra', 'dev', 'service'],
+    ['basement', 'dev', 'service'],
   ];
   for (const [id, category, entityType] of expected) {
     const entry = registry.entries.find((record) => record.id === id);
@@ -38,6 +43,19 @@ test('curated listings preserve stable IDs and carry public source references', 
       assert.ok(!source.username && !source.password);
     }
     assert.equal(entry.media, undefined, `Unexpected external media for ${id}`);
+  }
+});
+
+test('related resources resolve to distinct entries', () => {
+  const ids = new Set(registry.entries.map(({ id }) => id));
+  for (const entry of registry.entries) {
+    const relatedIds = new Set();
+    for (const { id, relationship } of entry.relatedRecords ?? []) {
+      assert.ok(ids.has(id) && id !== entry.id, `Invalid related entry ${id} for ${entry.id}`);
+      assert.ok(!relatedIds.has(id), `Duplicate related entry ${id} for ${entry.id}`);
+      assert.ok(relationship.trim(), `Missing relationship to ${id} for ${entry.id}`);
+      relatedIds.add(id);
+    }
   }
 });
 
