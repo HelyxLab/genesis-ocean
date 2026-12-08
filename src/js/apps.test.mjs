@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 42 entries across seven categories', () => {
+test('registry v1 contains 44 entries across seven categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 42);
+  assert.equal(registry.entries.length, 44);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [8, 3, 2, 6, 4, 15, 4]);
+  assert.deepEqual(counts, [8, 3, 2, 6, 4, 17, 4]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -34,6 +34,8 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['pingpub-cosmoscan', 'explore', 'external_integration'],
     ['cosmos-directory-registry', 'dev', 'external_integration'],
     ['aviaone-docs', 'dev', 'documentation'],
+    ['cordtus-validator-monitoring', 'dev', 'tool'],
+    ['cordtus-txfees', 'dev', 'cli'],
   ];
   for (const [id, category, entityType] of expected) {
     const entry = registry.entries.find((record) => record.id === id);
@@ -48,6 +50,21 @@ test('curated listings preserve stable IDs and carry public source references', 
       assert.ok(!source.username && !source.password);
     }
     assert.equal(entry.media, undefined, `Unexpected external media for ${id}`);
+  }
+});
+
+test('BasementNodes references credit Cordtus and pin sources separately from card destinations', () => {
+  for (const id of ['cordtus-validator-monitoring', 'cordtus-txfees']) {
+    const entry = registry.entries.find((record) => record.id === id);
+    assert.match(entry.name, /^BasementNodes /);
+    assert.match(entry.description, /\bCordtus\b/);
+    assert.equal(entry.maintainer.name, 'BasementNodes');
+    assert.match(entry.url, /^https:\/\/gist\.github\.com\/Cordtus\/[a-f0-9]{32}$/);
+    const [source] = entry.sources;
+    assert.equal(new URL(source.url).origin, 'https://gist.github.com');
+    assert.equal(source.url.slice(0, source.url.lastIndexOf('/')), entry.url);
+    assert.match(source.url, /\/[a-f0-9]{40}$/);
+    assert.equal(entry.license, undefined);
   }
 });
 

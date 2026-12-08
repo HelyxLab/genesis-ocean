@@ -713,6 +713,43 @@
         { "url": "https://aviaone.com/blockchains-service/genesisl1-genesis_29-2.html", "label": "AviaOne Genesis L1 technical reference" }
       ],
       "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "cordtus-validator-monitoring",
+      "name": "BasementNodes Validator Monitoring",
+      "category": "dev",
+      "badge": "Monitoring Reference",
+      "description": "Cordtus's Grafana dashboard and Prometheus configuration for CometBFT and Cosmos SDK nodes, with documented settings for genesisd.",
+      "endpoint": "gist.github.com/Cordtus",
+      "url": "https://gist.github.com/Cordtus/d607ca4bfea6cdf81bd80d25e941797e",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "4", "width": "18", "height": "13", "rx": "2" },
+        { "tag": "path", "d": "M6 12h3l2-4 2 6 2-3h3M12 17v4M8 21h8" }
+      ],
+      "entityType": "tool",
+      "maintainer": { "name": "BasementNodes" },
+      "sources": [
+        { "url": "https://gist.github.com/Cordtus/d607ca4bfea6cdf81bd80d25e941797e/d1a5925d27aeaaf70dd3e3c91379cc34c5ff4b75", "label": "Cordtus's monitoring reference at the reviewed revision" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "cordtus-txfees",
+      "name": "BasementNodes txfees",
+      "category": "dev",
+      "badge": "CLI Reference",
+      "description": "Cordtus's Node.js CLI totals Cosmos transaction fees from RPC block results by block, height range, or UTC interval. The Gist includes the author's Genesis L1 usage example.",
+      "endpoint": "gist.github.com/Cordtus",
+      "url": "https://gist.github.com/Cordtus/4a5a184cd1a5103dbc5dddddfb8cfcd0",
+      "icon": [
+        { "tag": "path", "d": "M6 3h12v17l-3-2-3 2-3-2-3 2zM9 7h6m-6 4h6m-6 4h3" }
+      ],
+      "entityType": "cli",
+      "maintainer": { "name": "BasementNodes" },
+      "sources": [
+        { "url": "https://gist.github.com/Cordtus/4a5a184cd1a5103dbc5dddddfb8cfcd0/d0f569aa38379457805df7360f678718c76de039", "label": "Cordtus's txfees reference and Genesis L1 example at the reviewed revision" }
+      ],
+      "verifiedOn": "2026-12-08"
     }
   ]
 }
