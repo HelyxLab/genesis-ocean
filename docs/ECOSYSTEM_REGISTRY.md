@@ -33,6 +33,7 @@ The Apps renderer ignores optional metadata. Use stable IDs and cite public evid
 | Field | Type | Intended use |
 | --- | --- | --- |
 | `maintainer` | Object with `name` and optional `url` | Public maintainer or organization and its public profile. |
+| `validatorMoniker` | String | Exact public Genesis L1 validator moniker where attribution to the resource is established. |
 | `entityType` | String | Distinguishes a project, service, tool, endpoint or other resource. |
 | `repository` | HTTPS URL string | Public source repository. |
 | `license` | String | Published software license, preferably an SPDX expression where applicable. |

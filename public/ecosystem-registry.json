@@ -75,12 +75,18 @@
       "name": "GL1X Chess",
       "category": "dapps-science",
       "badge": "On-Chain Game",
-      "description": "Play chess against a neural network stored on Genesis L1. No wallet required.",
+      "description": "A GL1X interface for playing chess against a policy network executed by the Genesis L1 EVM.",
       "endpoint": "gl1x.com/dapps/chess",
       "url": "https://gl1x.com/dapps/chess",
       "icon": [
         { "tag": "path", "d": "M5 21h14M7 17h10l-2-5 2-3-2-3h-3l-3 3-2 1 1 3 3-1-2 5" }
-      ]
+      ],
+      "maintainer": { "name": "GL1X" },
+      "sources": [
+        { "url": "https://gl1x.com/docs/paper-chess", "label": "GL1X interface and inference documentation" },
+        { "url": "https://genesisl1.com/chess.html", "label": "Original Genesis L1 Chess demonstration" }
+      ],
+      "verifiedOn": "2026-12-08"
     },
     {
       "id": "gl1x-api-reference",
@@ -301,14 +307,18 @@
       "name": "L1coin Web3Desk",
       "category": "explore",
       "badge": "Network Desk",
-      "description": "Non-custodial Web3 desk for L1 Coin on GenesisL1 with supply, staking, governance, bridge, IBC, and ledger exploration tools.",
+      "description": "The L1 Coin network desk links Genesis L1 interfaces for staking, governance, bridging, IBC, supply, and ledger exploration.",
       "endpoint": "l1coin.com",
       "url": "https://l1coin.com",
       "icon": [
         { "tag": "rect", "x": "3", "y": "3", "width": "18", "height": "18", "rx": "2" },
         { "tag": "path", "d": "M9 3v18" },
         { "tag": "path", "d": "M3 9h18" }
-      ]
+      ],
+      "sources": [
+        { "url": "https://l1coin.com/", "label": "L1 Coin network desk and linked interfaces" }
+      ],
+      "verifiedOn": "2026-12-08"
     },
     {
       "id": "genesisl1-forest",
@@ -355,9 +365,9 @@
       "name": "Broccoli",
       "category": "dapps-science",
       "badge": "Search Clustering",
-      "description": "Open-source search results clustering engine that turns searches into zoomable topic maps in the browser.",
-      "endpoint": "genesisl1.com/broccoli.html",
-      "url": "https://genesisl1.com/broccoli.html",
+      "description": "A browser-based engine that groups scholarly and general search results into interactive topic maps.",
+      "endpoint": "genesisl1.com/broccoli/search/",
+      "url": "https://genesisl1.com/broccoli/search/",
       "icon": [
         { "tag": "circle", "cx": "12", "cy": "12", "r": "3" },
         { "tag": "path", "d": "M12 2v3" },
@@ -366,7 +376,14 @@
         { "tag": "path", "d": "M17.66 17.66l2.12 2.12" },
         { "tag": "path", "d": "M2 12h3" },
         { "tag": "path", "d": "M19 12h3" }
-      ]
+      ],
+      "maintainer": { "name": "Decentralized Science Labs LLC" },
+      "repository": "https://github.com/GenesisL1/Broccoli",
+      "sources": [
+        { "url": "https://genesisl1.com/broccoli.html", "label": "Project overview" },
+        { "url": "https://github.com/GenesisL1/Broccoli", "label": "Source and search interface documentation" }
+      ],
+      "verifiedOn": "2026-12-08"
     },
     {
       "id": "genesisl1-governance",
@@ -385,14 +402,21 @@
       "name": "GenesisL1 Bridge",
       "category": "network-tools",
       "badge": "Experimental Bridge",
-      "description": "Community bridge interface for moving wrapped L1 between GenesisL1 and Base.",
+      "description": "An experimental community-operated Hyperlane bridge interface for moving wrapped L1 between Genesis L1 and Base.",
       "endpoint": "genesisl1.com/bridge.html",
       "url": "https://genesisl1.com/bridge.html",
       "icon": [
         { "tag": "path", "d": "M4 12h16" },
         { "tag": "path", "d": "M10 6l-6 6 6 6" },
         { "tag": "path", "d": "M14 6l6 6-6 6" }
-      ]
+      ],
+      "repository": "https://github.com/GenesisL1/genesisl1-base-hyperlane-bridge",
+      "sources": [
+        { "url": "https://genesisl1.com/bridge.html", "label": "Genesis L1 bridge workbench" },
+        { "url": "https://github.com/GenesisL1/genesisl1-base-hyperlane-bridge", "label": "Community route configuration" },
+        { "url": "https://l1coin.com/bridge.html", "label": "Related Web3Desk interface" }
+      ],
+      "verifiedOn": "2026-12-08"
     },
     {
       "id": "genesisl1-swap",
@@ -748,6 +772,198 @@
       "maintainer": { "name": "BasementNodes" },
       "sources": [
         { "url": "https://gist.github.com/Cordtus/4a5a184cd1a5103dbc5dddddfb8cfcd0/d0f569aa38379457805df7360f678718c76de039", "label": "Cordtus's txfees reference and Genesis L1 example at the reviewed revision" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "gl1-seq",
+      "name": "gl1-seq",
+      "category": "dapps-science",
+      "badge": "Sequence Toolkit",
+      "description": "An open specification and reference toolkit for identifying, versioning, and verifying sequence records.",
+      "endpoint": "github.com/GenesisL1/gl1-seq",
+      "url": "https://github.com/GenesisL1/gl1-seq",
+      "icon": [
+        { "tag": "path", "d": "M5 3h11l3 3v15H5zM15 3v4h4M8 10h8m-8 4h5m-5 4h8" }
+      ],
+      "entityType": "software",
+      "maintainer": { "name": "Bioinformatics LLC" },
+      "repository": "https://github.com/GenesisL1/gl1-seq",
+      "relatedRecords": [
+        { "id": "gl1-atlas", "relationship": "Browser atlas using gl1-seq" }
+      ],
+      "sources": [
+        { "url": "https://github.com/GenesisL1/gl1-seq", "label": "Specification, reference implementations and developer attribution" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "gl1-atlas",
+      "name": "gl1-seq Web3 Atlas",
+      "category": "dapps-science",
+      "badge": "Genome Atlas",
+      "description": "A browser atlas for exploring public genome and reference records published on Genesis L1 in gl1-seq format.",
+      "endpoint": "web3.gl1-seq.com",
+      "url": "https://web3.gl1-seq.com/",
+      "icon": [
+        { "tag": "path", "d": "M4 4h16v16H4zM4 9h16M9 9v11m3-7h5m-5 3h4" }
+      ],
+      "entityType": "application",
+      "maintainer": { "name": "Bioinformatics LLC and Decentralized Science Labs LLC" },
+      "relatedRecords": [
+        { "id": "gl1-seq", "relationship": "Underlying sequence specification and toolkit" }
+      ],
+      "sources": [
+        { "url": "https://web3.gl1-seq.com/docs.html", "label": "Atlas documentation" },
+        { "url": "https://web3.gl1-seq.com/terms.html", "label": "Publisher attribution and data scope" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "birds-dragons",
+      "name": "Birds & Dragons",
+      "category": "ecosystem",
+      "badge": "Collection Archive",
+      "description": "A browser archive for the Genesis L1 CryptoBirds and CryptoDragons collections.",
+      "endpoint": "birdsanddragons.com",
+      "url": "https://birdsanddragons.com/",
+      "icon": [
+        { "tag": "path", "d": "M3 8l5 2 4 5 4-5 5-2-3 7-6 4-6-4zM9 6l3 2 3-2" }
+      ],
+      "entityType": "application",
+      "maintainer": { "name": "Decentralized Science Labs" },
+      "sources": [
+        { "url": "https://birdsanddragons.com/about/", "label": "Archive scope and publisher attribution" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "firsttensor",
+      "name": "FirstTensor Genesis L1 Infrastructure",
+      "category": "dev",
+      "badge": "Validator Resources",
+      "description": "FirstTensor’s Genesis L1 validator and infrastructure page, with public API and RPC references.",
+      "endpoint": "firsttensor.com/networks/genesisl1",
+      "url": "https://firsttensor.com/networks/genesisl1",
+      "icon": [
+        { "tag": "path", "d": "M4 5h16v5H4zm0 9h16v5H4zm3-7h2m-2 9h2m4-4h4" }
+      ],
+      "entityType": "service",
+      "maintainer": { "name": "FirstTensor" },
+      "validatorMoniker": "FirstTensor.com",
+      "sources": [
+        { "url": "https://firsttensor.com/networks/genesisl1", "label": "Operator resources" },
+        { "url": "https://unmaskcrypto.io/validators", "label": "Indexed validator moniker" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "utsa-explorer",
+      "name": "UTSA Genesis L1 Explorer",
+      "category": "explore",
+      "badge": "Chain Explorer",
+      "description": "UTSA Explorer’s dedicated network view for Genesis L1.",
+      "endpoint": "explorer.utsa.tech/networks/genesisl1-mainnet",
+      "url": "https://explorer.utsa.tech/networks/genesisl1-mainnet",
+      "icon": [
+        { "tag": "path", "d": "M3 5h18v14H3zm4 10 3-3 3 2 4-5m-10 8h10" }
+      ],
+      "entityType": "application",
+      "maintainer": { "name": "UTSA" },
+      "validatorMoniker": "𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀",
+      "relatedRecords": [
+        { "id": "utsa-services", "relationship": "Operator’s node resources" }
+      ],
+      "sources": [
+        { "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1", "label": "Operator documentation links the explorer route" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper1afvvw56w2uq64qmsurawkxdhu9r98e5ue2kthq", "label": "Indexed validator moniker" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "utsa-services",
+      "name": "UTSA Genesis L1 Node Resources",
+      "category": "dev",
+      "badge": "Node Setup Guide",
+      "description": "UTSA’s Genesis L1 guide to node setup, peering, network files, and public endpoints.",
+      "endpoint": "utsa.gitbook.io/services/mainnet/genesis-l1",
+      "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1",
+      "icon": [
+        { "tag": "path", "d": "M5 4h14v16H5zm3 4h8m-8 4h8m-8 4h4m5 0h1" }
+      ],
+      "entityType": "documentation",
+      "maintainer": { "name": "UTSA" },
+      "validatorMoniker": "𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀",
+      "relatedRecords": [
+        { "id": "utsa-explorer", "relationship": "Explorer linked from the operator guide" }
+      ],
+      "sources": [
+        { "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1", "label": "Operator guide and documented service references" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "vicky-infra",
+      "name": "Vicky_Pulsican Genesis L1 Infrastructure",
+      "category": "dev",
+      "badge": "Endpoint Directory",
+      "description": "An operator-maintained directory of Genesis L1 RPC, REST, EVM JSON-RPC, and WebSocket endpoints.",
+      "endpoint": "github.com/VickyPulsican/GenesisL1-Infrastructure",
+      "url": "https://github.com/VickyPulsican/GenesisL1-Infrastructure",
+      "icon": [
+        { "tag": "path", "d": "M5 5h5v5H5zm9 0h5v5h-5zM9 15h6v5H9zm-1-5v3h8v-3m-4 3v2" }
+      ],
+      "entityType": "documentation",
+      "maintainer": { "name": "Vicky_Pulsican" },
+      "repository": "https://github.com/VickyPulsican/GenesisL1-Infrastructure",
+      "sources": [
+        { "url": "https://github.com/VickyPulsican/GenesisL1-Infrastructure", "label": "Operator attribution and published endpoint directory" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "liveraven-archive",
+      "name": "LiveRaveN Genesis L1 Archive RPC",
+      "category": "dev",
+      "badge": "History RPC",
+      "description": "LiveRaveN’s Genesis L1 Tendermint RPC endpoint for historical block lookups.",
+      "endpoint": "gl1x-archive.rpc.liveraven.net/status",
+      "url": "https://gl1x-archive.rpc.liveraven.net/status",
+      "icon": [
+        { "tag": "path", "d": "M4 5h16v4H4zm2 4v11h12V9m-9 4h6m-6 3h4" }
+      ],
+      "entityType": "service",
+      "maintainer": { "name": "LiveRaveN" },
+      "validatorMoniker": "LiveRaveN",
+      "relatedRecords": [
+        { "id": "liveraven-explorer", "relationship": "Separate LiveRaveN explorer interface" }
+      ],
+      "sources": [
+        { "url": "https://gl1x-archive.rpc.liveraven.net/status", "label": "RPC status and reported earliest height" },
+        { "url": "https://gl1x-archive.rpc.liveraven.net/block?height=2000000", "label": "Historical block verified at height 2000000" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper1tv0lsr5dnhmm3gxkg7dkklytkfdvjys0n9xzj3", "label": "Indexed validator moniker" }
+      ],
+      "verifiedOn": "2026-12-08"
+    },
+    {
+      "id": "chessnetv2",
+      "name": "ChessNetV2",
+      "category": "dapps-science",
+      "badge": "Chess Interface",
+      "description": "A Genesis L1 chess interface configured to query ChessNetV2 model contracts on EVM chain ID 29.",
+      "endpoint": "genesisl1.com/chessnetv2.html",
+      "url": "https://genesisl1.com/chessnetv2.html",
+      "icon": [
+        { "tag": "path", "d": "M4 4h16v16H4zm8 0v16M4 12h16m-14-6h4v4H6zm8 8h4v4h-4z" }
+      ],
+      "entityType": "application",
+      "maintainer": { "name": "GenesisL1" },
+      "relatedRecords": [
+        { "id": "gl1x-chess", "relationship": "Separate GL1X chess interface" }
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/chessnetv2.html", "label": "GenesisL1 publication and embedded ChessNetV2 configuration" },
+        { "url": "https://genesisl1.com/chess.html", "label": "Original Genesis L1 Chess interface" }
       ],
       "verifiedOn": "2026-12-08"
     }

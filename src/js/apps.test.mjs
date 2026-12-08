@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 44 entries across seven categories', () => {
+test('registry v1 contains 53 entries across seven categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 44);
+  assert.equal(registry.entries.length, 53);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [8, 3, 2, 6, 4, 17, 4]);
+  assert.deepEqual(counts, [9, 3, 2, 9, 4, 21, 5]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -36,6 +36,15 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['aviaone-docs', 'dev', 'documentation'],
     ['cordtus-validator-monitoring', 'dev', 'tool'],
     ['cordtus-txfees', 'dev', 'cli'],
+    ['gl1-seq', 'dapps-science', 'software'],
+    ['gl1-atlas', 'dapps-science', 'application'],
+    ['birds-dragons', 'ecosystem', 'application'],
+    ['firsttensor', 'dev', 'service'],
+    ['utsa-explorer', 'explore', 'application'],
+    ['utsa-services', 'dev', 'documentation'],
+    ['vicky-infra', 'dev', 'documentation'],
+    ['liveraven-archive', 'dev', 'service'],
+    ['chessnetv2', 'dapps-science', 'application'],
   ];
   for (const [id, category, entityType] of expected) {
     const entry = registry.entries.find((record) => record.id === id);
@@ -65,6 +74,21 @@ test('BasementNodes references credit Cordtus and pin sources separately from ca
     assert.equal(source.url.slice(0, source.url.lastIndexOf('/')), entry.url);
     assert.match(source.url, /\/[a-f0-9]{40}$/);
     assert.equal(entry.license, undefined);
+  }
+});
+
+test('curated metadata preserves exact validator monikers and distinct chess references', () => {
+  const entries = new Map(registry.entries.map((entry) => [entry.id, entry]));
+  assert.equal(entries.get('firsttensor').validatorMoniker, 'FirstTensor.com');
+  assert.equal(entries.get('utsa-explorer').validatorMoniker, '𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀');
+  assert.equal(entries.get('utsa-services').validatorMoniker, '𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀');
+  assert.equal(entries.get('liveraven-archive').validatorMoniker, 'LiveRaveN');
+  const gl1x = entries.get('gl1x-chess');
+  const v2 = entries.get('chessnetv2');
+  assert.equal(gl1x.url, 'https://gl1x.com/dapps/chess');
+  assert.equal(v2.url, 'https://genesisl1.com/chessnetv2.html');
+  for (const entry of [gl1x, v2]) {
+    assert.ok(entry.sources.some(({ url }) => url === 'https://genesisl1.com/chess.html'));
   }
 });
 
