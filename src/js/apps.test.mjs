@@ -183,6 +183,14 @@ test('the directory links to each GitHub issue form and submission search', () =
   }
 });
 
+test('Ecosystem navigation retains the Apps route and directory title', () => {
+  const html = renderApps(template, registry);
+  assert.match(html, /<button\b[^>]*data-section="apps">Ecosystem<\/button>/);
+  assert.match(html, /<section\b[^>]*id="apps" data-view="apps" aria-labelledby="apps-title"[^>]*>/);
+  assert.match(html, /<h1 id="apps-title">Ecosystem Directory<\/h1>/);
+  assert.match(html, /<input\b[^>]*id="apps-search"[^>]*placeholder="Name or keyword"/);
+});
+
 test('generated Apps cards, icons, links and counts match the registry in order', () => {
   const html = renderApps(template, registry);
   assert.equal(renderApps(template, registry), html);

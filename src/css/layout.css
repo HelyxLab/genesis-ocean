@@ -44,7 +44,11 @@ h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spac
   .site-footer { min-height: 64px; gap: 16px; }
   .footer-caption { max-width: 145px; text-align: right; line-height: 1.7; }
 }
-@media (max-width: 380px) { .app-shell { width: calc(100% - 28px); } .network-label { letter-spacing: .06em; } }
+@media (max-width: 380px) {
+  .app-shell { width: calc(100% - 28px); }
+  .network-label { letter-spacing: .06em; }
+  .nav-link { flex-basis: auto; padding-inline: 3px; }
+}
 
 /* Footer links */
 .footer-links {
