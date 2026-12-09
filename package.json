@@ -1,6 +1,6 @@
 {
   "name": "genesis-ocean",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "An independent visual explorer for the Genesis L1 ecosystem.",
   "main": "index.js",
   "scripts": {

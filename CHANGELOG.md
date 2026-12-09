@@ -1,8 +1,12 @@
 # Changelog
 
-## 1.1.0
+## 1.1.1
 
-*Prepared for release.*
+- Removed the dedicated Helyx tab and panel. The institutional Helyx link remains in the footer.
+- Legacy `#helyx` bookmarks open Universe. The Universe, Uptime, Community Pool, and Ecosystem tabs remain available.
+- The Ecosystem Directory continues to list all 53 resources, and existing `#apps` bookmarks still work.
+
+## 1.1.0
 
 - The Apps directory expands from 27 to 53 resources across eight categories, including the new Validator & Node Tools category. The Ecosystem tab opens the Ecosystem Directory, and existing `#apps` bookmarks still work.
 - Search locally by project name, keyword, maintainer, validator moniker, alias, or category. Combine search with category filters and see live result counts.

@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://genesisocean.helyxlab.workers.dev/">Website</a> ·
-  <a href="https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0">Published release v1.0.0</a> ·
-  <a href="CHANGELOG.md#110">v1.1.0 release notes</a>
+  <a href="https://github.com/HelyxLab/genesis-ocean/releases/latest">Latest release</a> ·
+  <a href="CHANGELOG.md#111">v1.1.1 release notes</a>
 </p>
 
 Genesis Ocean turns public blockchain data into an interactive 3D universe, where validators, delegators and transactions become celestial bodies.
@@ -52,9 +52,9 @@ Screenshots captured on November 30, 2026. Network values reflect the time of ca
 
 ## Availability
 
-Genesis Ocean is live on Genesis L1. This branch prepares `v1.1.0` for publication. The website and published release links above point to the public build and its release record.
+Genesis Ocean is live on Genesis L1. The website and release links above lead to the public build and release record.
 
-The v1.1.0 directory links to GitHub Issue Forms for project submissions, updates, issue reports, and removal requests. Maintainers review requests before changing the registry.
+The Ecosystem Directory links to GitHub Issue Forms for project submissions, updates, issue reports, and removal requests. Maintainers review requests before changing the registry.
 
 The application is read-only and requires no wallet connection or account. It runs in the browser without a dedicated application backend or private API credentials.
 
@@ -98,7 +98,7 @@ Production files are generated in `dist/`. The data clients and normalization mo
 
 ## Validation
 
-The v1.1.0 candidate passed 328 regression tests and a production build. GitHub-hosted forms and live endpoint behavior are covered by the production verification checklist.
+The v1.1.1 navigation checkpoint passed 325 regression tests, a production build, and desktop keyboard and mobile touch checks.
 
 See the [roadmap](docs/ROADMAP.md) for implementation status, remaining work and known limitations.
 

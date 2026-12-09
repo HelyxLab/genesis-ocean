@@ -6,13 +6,17 @@ The [product vision](PRODUCT_VISION.md) describes the experience and architectur
 
 ## Current release
 
+**v1.1.1** simplifies navigation to Universe, Uptime, Community Pool, and Ecosystem. Legacy `#helyx` bookmarks open Universe. See the [release notes](../CHANGELOG.md#111) and [publication checklist](RELEASE_CHECKLIST.md).
+
+## First public release
+
 **v1.0.0 — November 25, 2026**
 
 - [Live website](https://genesisocean.helyxlab.workers.dev/)
 - [GitHub release](https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0)
 - Release commit: `f985a54325f6a83701d0224b5747161367d41dac`
 
-The first public release establishes the foundation for future development. The application is operational across its five main sections.
+The first public release established the foundation for future development with five main sections.
 
 | Area | Status |
 |---|---|
@@ -32,10 +36,6 @@ The first public release establishes the foundation for future development. The 
 | EVM and IBC exploration | Planned |
 
 The release established a baseline of 320 passing automated tests and a successful production build. The test suite was run again on November 28, 2026, with all 320 tests passing.
-
-## Next release
-
-**v1.1.0** prepares the expanded Ecosystem Directory for publication. See the [release notes](../CHANGELOG.md#110) and [publication and production checklist](RELEASE_CHECKLIST.md).
 
 ## Development sequence
 
