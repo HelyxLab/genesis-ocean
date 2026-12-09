@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.1.0
+
+*Prepared for release.*
+
+- The Apps directory expands from 27 to 53 resources across eight categories, including the new Validator & Node Tools category. The Ecosystem tab opens the Ecosystem Directory, and existing `#apps` bookmarks still work.
+- Search locally by project name, keyword, maintainer, validator moniker, alias, or category. Combine search with category filters and see live result counts.
+- Listings show verified attribution where available, preserve exact public validator monikers, and identify original source authors separately. All 53 active listings have evidence-backed **Built on**, **Built for**, or **Supports Genesis L1** classifications. Related resources are linked from their cards.
+- A versioned static registry is available at `/ecosystem-registry.json`. Maintainers can archive and restore listings while retaining stable IDs.
+- Submit projects, suggest updates, report issues, request removal, and view submissions through GitHub. Maintainers review requests before updating the registry.
+- The navigation and search fit a 320 px viewport. The Universe, Uptime, Community Pool, and Helyx sections remain available.
+
+## 1.0.0
+
+Initial public release with Universe, Uptime, Community Pool, Apps, and Helyx. [Release v1.0.0](https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0)

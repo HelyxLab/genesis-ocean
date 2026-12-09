@@ -33,6 +33,10 @@ The first public release establishes the foundation for future development. The 
 
 The release established a baseline of 320 passing automated tests and a successful production build. The test suite was run again on November 28, 2026, with all 320 tests passing.
 
+## Next release
+
+**v1.1.0** prepares the expanded Ecosystem Directory for publication. See the [release notes](../CHANGELOG.md#110) and [publication and production checklist](RELEASE_CHECKLIST.md).
+
 ## Development sequence
 
 The approved development order remains:

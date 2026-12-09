@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="https://genesisocean.helyxlab.workers.dev/">Website</a> ·
-  <a href="https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0">Release v1.0.0</a>
+  <a href="https://github.com/HelyxLab/genesis-ocean/releases/tag/v1.0.0">Published release v1.0.0</a> ·
+  <a href="CHANGELOG.md#110">v1.1.0 release notes</a>
 </p>
 
 Genesis Ocean turns public blockchain data into an interactive 3D universe, where validators, delegators and transactions become celestial bodies.
@@ -22,7 +23,7 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 - **Universe** — Explore active validators, delegator clusters and associated transactions in 3D. The network core responds to new blocks.
 - **Uptime** — Inspect recent validator signatures and a separate slashing-based uptime percentage.
 - **Community Pool** — View balances, historical comparisons and governance spending proposals.
-- **Ecosystem Directory** — Search Genesis L1 applications, wallets, scientific projects and developer resources.
+- **Ecosystem** — Search 53 Genesis L1 resources across eight categories. Open the Ecosystem Directory from the navigation or through an existing `#apps` bookmark.
 - **Helyx** — Learn about the independent validator, its infrastructure and projects.
 
 <details>
@@ -57,7 +58,9 @@ Screenshots captured on November 30, 2026. Network values reflect the time of ca
 
 ## Availability
 
-Genesis Ocean is live on Genesis L1. The stable release is `v1.0.0`.
+Genesis Ocean is live on Genesis L1. This branch prepares `v1.1.0` for publication. The website and published release links above point to the public build and its release record.
+
+The v1.1.0 directory links to GitHub Issue Forms for project submissions, updates, issue reports, and removal requests. Maintainers review requests before changing the registry.
 
 The application is read-only and requires no wallet connection or account. It runs in the browser without a dedicated application backend or private API credentials.
 
@@ -101,7 +104,7 @@ Production files are generated in `dist/`. The data clients and normalization mo
 
 ## Validation
 
-The v1.0.0 release established a baseline of 320 passing automated tests and a successful production build. All 320 tests passed again on November 28, 2026.
+The v1.1.0 candidate passed 328 regression tests and a production build. GitHub-hosted forms and live endpoint behavior are covered by the production verification checklist.
 
 See the [roadmap](docs/ROADMAP.md) for implementation status, remaining work and known limitations.
 
@@ -109,6 +112,8 @@ See the [roadmap](docs/ROADMAP.md) for implementation status, remaining work and
 
 - [Product vision](docs/PRODUCT_VISION.md)
 - [Roadmap](docs/ROADMAP.md)
+- [Ecosystem registry and contributions](docs/ECOSYSTEM_REGISTRY.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
 - [Legal and transparency](legal.html)
 
 Contributions should preserve the existing architecture, visual identity and data integrity principles. Include relevant regression tests and pass the complete test suite and production build.
