@@ -341,29 +341,6 @@ export function createGl1xApi({
     return nextCursor ?? filters;
   }
 
-  function getValidator(operatorAddress) {
-    if (typeof operatorAddress !== 'string' || !/^genesisvaloper1[023456789acdefghjklmnpqrstuvwxyz]{38}$/.test(operatorAddress)) {
-      throw new TypeError('A Genesis L1 validator operator address is required.');
-    }
-    return readResource('validator', `/api/validators/${operatorAddress}`, { limit: 1 }, (data) => {
-      if (!isRecord(data) || data.operator_address !== operatorAddress) {
-        throw new Gl1xApiError('invalid_payload', 'GL1X returned a mismatched validator record.');
-      }
-
-      return {
-        operatorAddress,
-        moniker: typeof data.moniker === 'string' ? data.moniker.trim() || null : null,
-        status: typeof data.status === 'string' ? data.status : null,
-        jailed: typeof data.jailed === 'boolean' ? data.jailed : null,
-        stakeAtoms: typeof data.tokens === 'string' && /^\d+$/.test(data.tokens) ? data.tokens : null,
-        commissionRate: typeof data.commission_rate === 'string' && /^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(data.commission_rate)
-          ? data.commission_rate : null,
-        delegatorCount: Number.isSafeInteger(data.delegator_count) && data.delegator_count >= 0 ? data.delegator_count : null,
-        snapshotCurrent: typeof data.snapshot_current === 'boolean' ? data.snapshot_current : null,
-      };
-    }, ({ snapshotCurrent }) => ({ state: snapshotCurrent === true ? 'current' : snapshotCurrent === false ? 'stale' : 'unknown' }));
-  }
-
   async function getCommunityPool() {
     const response = await readResource(
       'community-pool',
@@ -614,7 +591,6 @@ export function createGl1xApi({
   }
 
   return Object.freeze({
-    getValidator,
     getCommunityPool,
     getCosmosStatus,
     getEvmIndexingStatus,

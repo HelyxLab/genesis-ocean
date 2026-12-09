@@ -400,44 +400,6 @@ test('does not accept a page-size parameter or invalid filters as client default
   assert.throws(() => api.getEvmAddressTransactions('0xPUBLIC', { filter: 'invalid' }), TypeError);
 });
 
-const helyxOperatorAddress = 'genesisvaloper1tzqmp8ed3e6rgqrfscekg87pe5hd90n0ax4ghd';
-
-test('getValidator fetches one compact record and keeps the indexed delegator count', async () => {
-  let requests = 0;
-  const api = createApi(async (input) => {
-    requests += 1;
-    const url = new URL(input);
-    assert.equal(url.pathname, `/api/validators/${helyxOperatorAddress}`);
-    assert.equal(url.searchParams.get('limit'), '1');
-    return jsonResponse({
-      operator_address: helyxOperatorAddress, moniker: '✦Helyx✦', status: 'BOND_STATUS_BONDED', jailed: false,
-      tokens: '531822233105591323104041', commission_rate: '0.100000000000000000', delegator_count: 509,
-      delegations: { items: [{}] }, snapshot_current: true,
-    });
-  });
-
-  const { data, meta } = await api.getValidator(helyxOperatorAddress);
-  assert.equal(requests, 1);
-  assert.deepEqual(data, {
-    operatorAddress: helyxOperatorAddress, moniker: '✦Helyx✦', status: 'BOND_STATUS_BONDED', jailed: false,
-    stakeAtoms: '531822233105591323104041', commissionRate: '0.100000000000000000', delegatorCount: 509,
-    snapshotCurrent: true,
-  });
-  assert.equal(meta.freshness.state, 'current');
-});
-
-test('getValidator keeps missing metrics unknown and rejects mismatched validator data', async () => {
-  const partial = createApi(async () => jsonResponse({
-    operator_address: helyxOperatorAddress, tokens: 'bad', commission_rate: '2', delegator_count: 0, snapshot_current: false,
-  }));
-  const { data, meta } = await partial.getValidator(helyxOperatorAddress);
-  assert.deepEqual([data.moniker, data.status, data.stakeAtoms, data.commissionRate, data.delegatorCount], [null, null, null, null, 0]);
-  assert.equal(meta.freshness.state, 'stale');
-
-  const wrong = createApi(async () => jsonResponse({ operator_address: 'another-validator' }));
-  await assert.rejects(wrong.getValidator(helyxOperatorAddress), /mismatched validator record/);
-});
-
 test('getCommunityPool returns balance from valid API response', async () => {
   const api = createApi(async () => jsonResponse({ balances: [{ denom: 'el1', amount: '1000000000000000000000' }], percent_of_total_supply: 10, total_supply: '10000000000000000000000', snapshot_height: 123, updated_at: '2026-01-01T00:00:00.000Z' }));
   const pool = await api.getCommunityPool();

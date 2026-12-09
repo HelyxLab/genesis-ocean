@@ -21,7 +21,7 @@ export function initNavigation() {
   });
 
   function openHashSection() {
-    const section = location.hash.slice(1);
+    const section = location.hash === '#helyx' ? 'universe' : location.hash.slice(1);
     const button = buttons.find((item) => item.dataset.section === section);
     if (button) button.click();
   }

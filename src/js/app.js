@@ -3,7 +3,6 @@ import { initApps } from './apps.js';
 import { initCommunityPool } from './community-pool.js';
 import { initUptime } from './uptime.js';
 import { initUniverse } from './universe/universe.js';
-import { initHelyx } from './helyx.js';
 import { createGenesisApi, formatL1, GENESIS_API } from './data/genesis-api.js';
 import { createGl1xApi } from './data/gl1x-api.js';
 import { createCosmosDataApi } from './data/cosmos-data.js';
@@ -59,11 +58,6 @@ initCommunityPool({
 initUptime({
   container: document.querySelector('[data-uptime-panel]'),
   blockHeight: networkStatus,
-});
-
-initHelyx({
-  api: gl1xApi,
-  container: document.querySelector('[data-view="helyx"]'),
 });
 
 initCameraControls();

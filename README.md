@@ -24,7 +24,8 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 - **Uptime** — Inspect recent validator signatures and a separate slashing-based uptime percentage.
 - **Community Pool** — View balances, historical comparisons and governance spending proposals.
 - **Ecosystem** — Search 53 Genesis L1 resources across eight categories. Open the Ecosystem Directory from the navigation or through an existing `#apps` bookmark.
-- **Helyx** — Learn about the independent validator, its infrastructure and projects.
+
+Legacy `#helyx` bookmarks open Universe. The institutional Helyx site is linked in the footer.
 
 <details>
 <summary>Uptime</summary>
@@ -47,13 +48,6 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 
 </details>
 
-<details>
-<summary>Helyx</summary>
-
-<img src="docs/media/helyx.png" alt="Helyx validator and infrastructure overview" width="900">
-
-</details>
-
 Screenshots captured on November 30, 2026. Network values reflect the time of capture.
 
 ## Availability
@@ -68,7 +62,7 @@ The application is read-only and requires no wallet connection or account. It ru
 
 The application uses JavaScript ES modules, Three.js, CSS and Vite. Production builds are deployed as static files through Cloudflare Workers.
 
-Genesis L1 LCD, RPC and WebSocket endpoints provide network information and transaction discovery. GL1X provides complementary transaction details, community pool snapshots and Helyx validator information.
+Genesis L1 LCD, RPC and WebSocket endpoints provide network information and transaction discovery. GL1X provides complementary transaction details and community pool snapshots.
 
 The application preserves source evidence, distinguishes unavailable information from confirmed results and identifies conflicting transaction data. It never fabricates blockchain activity.
 

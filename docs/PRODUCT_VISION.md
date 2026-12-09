@@ -27,7 +27,7 @@ Created by Helyx, Genesis Ocean is an independent, open-source project built aro
 
 ## The Ocean experience
 
-Genesis Ocean is organized around five complementary sections.
+Genesis Ocean is organized around four complementary sections. The footer links to the institutional Helyx site.
 
 ### Universe
 
@@ -101,12 +101,6 @@ Preserve verified destinations, accessible cards and category filtering. Externa
 
 The [Ecosystem Registry](ECOSYSTEM_REGISTRY.md) is a versioned static JSON catalog. The build generates accessible cards and search metadata, and the browser combines text search and category filtering locally. The `#apps` route remains the directory entry point.
 
-### Helyx
-
-This section introduces the independent Helyx validator, its infrastructure and ecosystem initiatives.
-
-Public validator information is loaded from GL1X on demand when the section becomes visible. It includes moniker, status, stake, commission and delegator count. Stale or unconfirmed snapshot freshness is disclosed; failed requests display unavailable information. Validator stake and voting power must remain distinct, and unavailable metrics must never be fabricated.
-
 <a id="4-operating-modes"></a>
 
 ## Operating modes
@@ -160,7 +154,7 @@ Production builds are deployed as static files through Cloudflare Workers.
 | Genesis LCD | Validators, delegations, Cosmos transaction discovery and governance |
 | Genesis RPC | Network state and historical balance queries |
 | Genesis WebSocket | New-block notifications |
-| GL1X API | Complementary transaction details, community pool snapshots and Helyx validator information |
+| GL1X API | Complementary transaction details and community pool snapshots |
 
 Genesis LCD remains the primary Cosmos discovery source. GL1X complements the existing architecture rather than replacing it.
 
@@ -300,7 +294,7 @@ Related Cosmos wrappers and EVM transactions must not be duplicated or combined 
 
 Detailed information that does not benefit from visual reproduction may be accessed through contextual GL1X links.
 
-Transaction and Helyx validator links already exist in the application. Further contextual destinations require verification before integration.
+Transaction links already exist in the application. Further contextual destinations require verification before integration.
 
 All integrations should remain lazy, bounded and independent of a dedicated local indexer.
 

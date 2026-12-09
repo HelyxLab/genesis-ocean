@@ -259,7 +259,7 @@ H1 does not authorize application integration independently of H4.
 
 ### Contextual GL1X links (H2)
 
-Transaction and Helyx validator links already exist using `https://gl1x.com`.
+Transaction links already use `https://gl1x.com`.
 
 Evaluate further contextual destinations for addresses, validators, blocks and Community Pool before integrating them.
 
