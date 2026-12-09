@@ -362,7 +362,7 @@ The following previously recorded proposals remain subject to individual review 
 
 ### Ecosystem Directory
 
-The [versioned static registry](ECOSYSTEM_REGISTRY.md) drives the Ecosystem Directory at `#apps`. It supports local search, category filtering, related resources, evidence-backed classifications and reversible archival. Further candidate curation and community submissions through GitHub Issues remain follow-up work.
+The [versioned static registry](ECOSYSTEM_REGISTRY.md) drives the Ecosystem Directory at `#apps`. It supports local search, category filtering, related resources, evidence-backed classifications and reversible archival. The directory links to GitHub Issue Forms for community contributions. Maintainers review those requests before editing the registry.
 
 ### Universe search
 

@@ -52,8 +52,18 @@ Use stable IDs and cite public evidence in `sources`. Keep internal research ref
 
 Classify the listed resource. A multichain explorer can support Genesis L1 and use its ledger data in the linked network view. A documentation page about Genesis L1 is built for the chain. Ecosystem affiliation alone does not establish a classification. Preserve a verified validator moniker verbatim and use aliases for accessible search spellings.
 
-## Archival and removal
+## Community contributions
 
-For reversible removal from the directory, set the record's `state` to `archived` in a reviewed Git change. Keep the ID and record intact. The card disappears from search and category counts, while the static JSON still contains the archived record. Restore it by setting the state to `active` or reverting the archival commit.
+Use the links at `#apps` to submit a resource, suggest an update, report a problem, or request removal through [GitHub Issues](https://github.com/HelyxLab/genesis-ocean/issues). Submissions are public. Provide public sources and keep credentials, personal details, and private evidence out of the issue. Logos and screenshots are optional. **View Submissions** searches open and closed issues by the shared `Ecosystem Directory:` title prefix.
+
+Maintainers review each request before any registry change:
+
+1. Check the registry, including archived records, and search prior issues for the project name, aliases, and canonical URL. Link duplicates to the existing record or issue. Consider a related-resource link when the proposal describes a feature of a listed project.
+2. Verify the public destination, Genesis L1 connection, description, and any requested attribution or classification against public evidence. Ask for missing information or leave unsupported details out.
+3. Prepare a focused change with public sources and stable IDs. Review the diff, run `npm test` and `npm run build`, and require maintainer approval before applying or publishing the change. Record the outcome in the issue. Opening or closing an issue never changes the registry.
+
+## Archival, restoration, and removal
+
+For reversible removal from the directory, set the record's `state` to `archived` in a reviewed Git change. Keep the ID and record intact. The card disappears from search and category counts, while the static JSON still contains the archived record. To restore it, recheck the destination and public evidence, then set the state to `active` in an approved change.
 
 If a reviewed removal requires the record to disappear from the current public JSON, remove the object and any `relatedRecords` references to it in the same change. Recover the previous record from Git history if approved, and reuse its original ID for that resource. A removal commit leaves earlier Git revisions and previously distributed copies available.

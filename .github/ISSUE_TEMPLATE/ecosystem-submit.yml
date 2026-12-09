@@ -1,0 +1,34 @@
+name: Submit a Project
+description: Propose a public Genesis L1 project or resource for the Ecosystem Directory.
+title: "Ecosystem Directory: Submit project — "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Check the directory and existing submissions before opening it.
+  - type: input
+    id: project-name
+    attributes:
+      label: Project or resource name
+    validations:
+      required: true
+  - type: input
+    id: destination
+    attributes:
+      label: Main public URL
+      description: Link to the resource visitors should open.
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description and Genesis L1 connection
+      description: Briefly explain what the resource does and how it uses or supports Genesis L1.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence
+      description: Link to documentation or other public evidence that verifies the connection. You can reuse the main URL if it supports the description.
+    validations:
+      required: true

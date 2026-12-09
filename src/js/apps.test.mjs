@@ -153,6 +153,36 @@ test('related resources resolve to distinct entries', () => {
   }
 });
 
+test('the directory links to each GitHub issue form and submission search', () => {
+  const html = renderApps(template, registry);
+  const navigation = html.match(/<nav class="apps-contributions" aria-label="[^"]+">([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(navigation, 'Missing named contribution navigation');
+  const links = [...navigation.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)];
+  const forms = new Map([
+    ['Submit a Project', 'ecosystem-submit.yml'],
+    ['Suggest an Update', 'ecosystem-update.yml'],
+    ['Report an Issue', 'ecosystem-issue.yml'],
+    ['Request Removal', 'ecosystem-removal.yml'],
+  ]);
+  assert.deepEqual(links.map(([, , name]) => name), [...forms.keys(), 'View Submissions']);
+
+  for (const [, href, name] of links) {
+    const url = new URL(href);
+    assert.equal(url.origin, 'https://github.com');
+    if (name === 'View Submissions') {
+      assert.equal(url.pathname, '/HelyxLab/genesis-ocean/issues');
+      assert.equal(url.searchParams.get('q'), 'is:issue in:title "Ecosystem Directory"');
+      continue;
+    }
+    const file = forms.get(name);
+    assert.equal(url.pathname, '/HelyxLab/genesis-ocean/issues/new');
+    assert.equal(url.searchParams.get('template'), file);
+    const form = readFileSync(new URL(`../../.github/ISSUE_TEMPLATE/${file}`, import.meta.url), 'utf8');
+    assert.ok(form.startsWith(`name: ${name}\n`));
+    assert.match(form, /^title: "Ecosystem Directory: /m);
+  }
+});
+
 test('generated Apps cards, icons, links and counts match the registry in order', () => {
   const html = renderApps(template, registry);
   assert.equal(renderApps(template, registry), html);

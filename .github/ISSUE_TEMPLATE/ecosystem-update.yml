@@ -1,0 +1,26 @@
+name: Suggest an Update
+description: Propose a correction or new detail for an existing Ecosystem Directory listing.
+title: "Ecosystem Directory: Update — "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Include only details that can be shared publicly.
+  - type: input
+    id: listing
+    attributes:
+      label: Directory listing
+      description: Provide the resource name, registry ID, or current URL.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: Describe what should change and why. Include any corrected URL.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence
+      description: Include documentation or other public references if available.

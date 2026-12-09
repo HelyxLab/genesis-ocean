@@ -1,0 +1,19 @@
+name: Report an Issue
+description: Report a broken link or a problem using the Ecosystem Directory.
+title: "Ecosystem Directory: Issue — "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Share only public, non-sensitive details.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the problem, where it occurred, and what you expected. Include the affected resource or URL if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: If useful, include the steps, browser, and device.

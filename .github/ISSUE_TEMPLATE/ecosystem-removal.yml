@@ -1,0 +1,21 @@
+name: Request Removal
+description: Ask the maintainers to review whether an Ecosystem Directory listing should be removed.
+title: "Ecosystem Directory: Removal — "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Avoid sharing personal details, credentials, or private evidence.
+  - type: input
+    id: listing
+    attributes:
+      label: Directory listing
+      description: Provide the resource name, registry ID, or current URL.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for removal
+      description: Explain why the listing should be removed. Include any public evidence you can share.
+    validations:
+      required: true
