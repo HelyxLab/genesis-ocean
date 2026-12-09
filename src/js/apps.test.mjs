@@ -7,43 +7,43 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 53 entries across seven categories', () => {
+test('registry v1 contains 53 entries across eight categories', () => {
   assert.equal(registry.schemaVersion, 1);
   assert.equal(registry.entries.length, 53);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
-    'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem',
+    'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem', 'validator-node-tools',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [9, 3, 2, 9, 4, 21, 5]);
+  assert.deepEqual(counts, [9, 3, 2, 9, 3, 7, 5, 15]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
   const expected = [
     ['liveraven-explorer', 'explore', 'application'],
-    ['community-api', 'dev', 'service'],
-    ['genesisd', 'dev', 'software'],
-    ['phaseflow', 'network-tools', 'application'],
+    ['community-api', 'validator-node-tools', 'service'],
+    ['genesisd', 'validator-node-tools', 'software'],
+    ['phaseflow', 'validator-node-tools', 'application'],
     ['thirdweb-genesisl1', 'dev', 'external_integration'],
     ['cipher-nodes', 'ecosystem', 'service'],
     ['anode', 'explore', 'application'],
-    ['anode-services', 'dev', 'documentation'],
-    ['lcserve-infra', 'dev', 'service'],
-    ['basement', 'dev', 'service'],
+    ['anode-services', 'validator-node-tools', 'documentation'],
+    ['lcserve-infra', 'validator-node-tools', 'service'],
+    ['basement', 'validator-node-tools', 'service'],
     ['stavr-explorer', 'explore', 'external_integration'],
     ['atomscan-genesisl1', 'explore', 'external_integration'],
     ['pingpub-cosmoscan', 'explore', 'external_integration'],
     ['cosmos-directory-registry', 'dev', 'external_integration'],
-    ['aviaone-docs', 'dev', 'documentation'],
-    ['cordtus-validator-monitoring', 'dev', 'tool'],
+    ['aviaone-docs', 'validator-node-tools', 'documentation'],
+    ['cordtus-validator-monitoring', 'validator-node-tools', 'tool'],
     ['cordtus-txfees', 'dev', 'cli'],
     ['gl1-seq', 'dapps-science', 'software'],
     ['gl1-atlas', 'dapps-science', 'application'],
     ['birds-dragons', 'ecosystem', 'application'],
-    ['firsttensor', 'dev', 'service'],
+    ['firsttensor', 'validator-node-tools', 'service'],
     ['utsa-explorer', 'explore', 'application'],
-    ['utsa-services', 'dev', 'documentation'],
-    ['vicky-infra', 'dev', 'documentation'],
-    ['liveraven-archive', 'dev', 'service'],
+    ['utsa-services', 'validator-node-tools', 'documentation'],
+    ['vicky-infra', 'validator-node-tools', 'documentation'],
+    ['liveraven-archive', 'validator-node-tools', 'service'],
     ['chessnetv2', 'dapps-science', 'application'],
   ];
   for (const [id, category, entityType] of expected) {
@@ -90,6 +90,54 @@ test('curated metadata preserves exact validator monikers and distinct chess ref
   for (const entry of [gl1x, v2]) {
     assert.ok(entry.sources.some(({ url }) => url === 'https://genesisl1.com/chess.html'));
   }
+});
+
+test('rendered attribution preserves exact monikers and indexes plain-text aliases and original credits', () => {
+  const html = renderApps(template, registry);
+  const cards = new Map([...html.matchAll(/<article\b[^>]*data-app-id="([^"]+)"[\s\S]*?<\/article>/g)]
+    .map(([card, id]) => [id, card]));
+  const entries = new Map(registry.entries.map((entry) => [entry.id, entry]));
+
+  for (const [id, maintainer] of [['helyx-names', 'Helyx'], ['phaseflow', 'HelyxLab']]) {
+    const entry = entries.get(id);
+    assert.equal(entry.maintainer.name, maintainer);
+    assert.equal(entry.communityIdentity, '✦Helyx✦');
+    assert.equal(entry.validatorMoniker, '✦Helyx✦');
+    assert.match(cards.get(id), /<p class="app-card-credit">✦Helyx✦<\/p>/);
+    assert.doesNotMatch(cards.get(id), /Validator <bdi>✦Helyx✦<\/bdi>/);
+    assert.ok(cards.get(id).match(/data-search="([^"]+)"/)[1].split(' ').includes(maintainer));
+  }
+
+  for (const [id, moniker, alias] of [
+    ['unmask-crypto', '⬢ 𝐅𝐢𝐫𝐬𝐭𝐁𝐥𝐨𝐜𝐤 | Unmask ⬢', 'First Block'],
+    ['cipher-nodes', '⚡CipherNodes⚡', 'CipherNodes'],
+    ['anode', 'AlxVoy ⚡ ANODE.TEAM', 'AlxVoy Anode Team'],
+    ['anode-services', 'AlxVoy ⚡ ANODE.TEAM', 'AlxVoy Anode Team'],
+    ['stavr-explorer', '🔥STAVR🔥 REStake ON✅', 'STAVR REStake ON'],
+    ['utsa-services', '𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀', 'lesnik UTSA'],
+    ['cordtus-validator-monitoring', 'Basement⚡Nodes', 'Basement Nodes'],
+  ]) {
+    const card = cards.get(id);
+    const searchIndex = card.match(/data-search="([^"]+)"/)[1];
+    assert.ok(card.includes(`Validator <bdi>${moniker}</bdi>`), id);
+    assert.ok(searchIndex.includes(moniker) && searchIndex.includes(alias), id);
+  }
+  assert.match(cards.get('cordtus-validator-monitoring'), />BasementNodes<\/p>[\s\S]*>Source by Cordtus<\/p>/);
+});
+
+test('classification labels are nonexclusive and scoped to the documented resource', () => {
+  const entries = new Map(registry.entries.map((entry) => [entry.id, entry]));
+  assert.deepEqual(entries.get('helyx-names').classifications, ['built-on', 'built-for']);
+  assert.deepEqual(entries.get('chessnetv2').classifications, ['built-for']);
+  assert.deepEqual(entries.get('cordtus-validator-monitoring').classifications, ['supports']);
+  assert.deepEqual(entries.get('atomscan-genesisl1').classifications, ['built-on', 'supports']);
+  assert.deepEqual(entries.get('broccoli').classifications, ['built-for']);
+  assert.ok(entries.get('broccoli').sources.some(({ url }) =>
+    url === 'https://github.com/GenesisL1/Broccoli/blob/main/README.md#part-of-genesisl1'));
+
+  const html = renderApps(template, registry);
+  const helyxNames = html.match(/<article\b[^>]*data-app-id="helyx-names"[\s\S]*?<\/article>/)[0];
+  assert.match(helyxNames, /<li>Built on Genesis L1<\/li><li>Built for Genesis L1<\/li>/);
 });
 
 test('related resources resolve to distinct entries', () => {
@@ -190,7 +238,7 @@ test('registry blocks unsafe, duplicate and deprecated destinations', () => {
 });
 
 test('registry escapes text and rejects executable SVG markup', () => {
-  const entry = { ...registry.entries[0], name: '<script>"&</script>' };
+  const entry = { ...registry.entries[0], relatedRecords: [], name: '<script>"&</script>' };
   const html = renderApps(template, { ...registry, entries: [entry] });
   assert.ok(html.includes('&lt;script&gt;&quot;&amp;&lt;/script&gt;'));
   assert.doesNotMatch(html, /<script>"&<\/script>/);
@@ -252,6 +300,12 @@ test('initApps controls category filtering and updates element states', () => {
   ];
 
   const emptyState = { hidden: true };
+  const status = { textContent: '' };
+  let input, clearFilters;
+  const search = { value: '', addEventListener: (_type, fn) => { input = fn; }, focus() { this.focused = true; } };
+  const clear = { addEventListener: (_type, fn) => { clearFilters = fn; } };
+  cards[0].dataset.search = 'UTSA 𝐥𝐞𝐬𝐧𝐢𝐤';
+  cards[2].dataset.search = 'UTSA Wallet';
 
   const container = {
     querySelectorAll(selector) {
@@ -261,6 +315,9 @@ test('initApps controls category filtering and updates element states', () => {
     },
     querySelector(selector) {
       if (selector === '[data-apps-empty]') return emptyState;
+      if (selector === '[data-apps-search]') return search;
+      if (selector === '[data-apps-clear]') return clear;
+      if (selector === '[data-apps-status]') return status;
       return null;
     },
   };
@@ -300,4 +357,27 @@ test('initApps controls category filtering and updates element states', () => {
   controller.setCategory('all');
   assert.equal(controller.getVisibleCount(), 4);
   assert.equal(emptyState.hidden, true);
+
+  search.value = 'utsa LESNIK';
+  input();
+  assert.equal(controller.getVisibleCount(), 1);
+  assert.equal(status.textContent, 'Showing 1 of 4 resources');
+  buttons[2].click();
+  assert.equal(controller.getVisibleCount(), 0);
+  assert.equal(emptyState.hidden, false);
+  clearFilters();
+  assert.equal(search.focused, true);
+  assert.equal(search.value, '');
+  assert.equal(controller.getActiveCategory(), 'all');
+  assert.equal(controller.getVisibleCount(), 4);
+});
+
+test('archiving hides a card and its related links while preserving its reserved ID', () => {
+  const target = 'gl1x-api-reference';
+  const entries = registry.entries.map((entry) => entry.id === target ? { ...entry, state: 'archived' } : entry);
+  const archived = renderApps(template, { ...registry, entries });
+  assert.doesNotMatch(archived, /data-app-id="gl1x-api-reference"|href="https:\/\/gl1x\.com\/api-reference"/);
+  assert.match(archived, /Showing 52 of 52 resources/);
+  assert.throws(() => renderApps(template, { ...registry, entries: [...entries, registry.entries.find(({ id }) => id === target)] }), /duplicate entry ID/);
+  assert.match(renderApps(template, registry), /data-app-id="gl1x-api-reference"/);
 });

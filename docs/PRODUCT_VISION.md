@@ -91,15 +91,15 @@ Spending execution requires a passed proposal containing an identifiable native 
 
 Signaling-only proposals are excluded. Ambiguous records remain unverified, and failed or rejected proposals must not be presented as executed spending.
 
-### Apps
+### Ecosystem Directory
 
-The Apps section is a curated directory of applications, infrastructure, scientific projects and developer resources within the Genesis L1 ecosystem.
+The Ecosystem Directory is a curated listing of applications, infrastructure, scientific projects and developer resources within the Genesis L1 ecosystem.
 
 Its purpose is discovery, not replication of external products.
 
 Preserve verified destinations, accessible cards and category filtering. External application availability remains outside Ocean's control.
 
-The [Ecosystem Registry](ECOSYSTEM_REGISTRY.md) is a versioned static JSON catalog. The build generates Apps cards and filters from it and includes the same JSON for reuse by other consumers.
+The [Ecosystem Registry](ECOSYSTEM_REGISTRY.md) is a versioned static JSON catalog. The build generates accessible cards and search metadata, and the browser combines text search and category filtering locally. The `#apps` route remains the directory entry point.
 
 ### Helyx
 

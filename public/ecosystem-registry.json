@@ -28,6 +28,10 @@
     {
       "id": "ecosystem",
       "label": "Ecosystem"
+    },
+    {
+      "id": "validator-node-tools",
+      "label": "Validator & Node Tools"
     }
   ],
   "entries": [
@@ -43,7 +47,24 @@
         { "tag": "path", "d": "M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" },
         { "tag": "polyline", "points": "3.27 6.96 12 12.01 20.73 6.96" },
         { "tag": "line", "x1": "12", "y1": "22.08", "x2": "12", "y2": "12" }
-      ]
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://gl1x.com" }
+      ],
+      "relatedRecords": [
+        { "id": "gl1x-api-reference", "relationship": "API reference" },
+        { "id": "gl1x-docs", "relationship": "Documentation" },
+        { "id": "gl1x-mcp", "relationship": "MCP" },
+        { "id": "gl1x-molnft-search", "relationship": "Molecular search" },
+        { "id": "gl1x-ibc-transfers", "relationship": "IBC transfers" }
+      ],
+      "maintainer": {
+        "name": "Decentralized Science Labs LLC"
+      }
     },
     {
       "id": "helyx-names",
@@ -56,6 +77,23 @@
       "icon": [
         { "tag": "rect", "x": "3", "y": "5", "width": "18", "height": "14", "rx": "2" },
         { "tag": "path", "d": "M8 14v-4m0 2h4m0-2v4m3 0h.01" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://helyxnames.helyxlab.workers.dev/" },
+        { "url": "https://unmaskcrypto.io/validators", "label": "Indexed Helyx validator moniker" }
+      ],
+      "maintainer": {
+        "name": "Helyx"
+      },
+      "communityIdentity": "✦Helyx✦",
+      "validatorMoniker": "✦Helyx✦",
+      "aliases": [
+        "Helyx",
+        "HelyxLab"
       ]
     },
     {
@@ -68,7 +106,29 @@
       "url": "https://unmaskcrypto.io/",
       "icon": [
         { "tag": "path", "d": "M3 3v18h18M7 15l4-4 3 2 5-6" }
-      ]
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://unmaskcrypto.io/faq" },
+        { "url": "https://unmaskcrypto.io/firstblock", "label": "FirstBlock developer and operator attribution" },
+        { "url": "https://unmaskcrypto.io/validators", "label": "Indexed validator moniker" }
+      ],
+      "resources": [
+        { "label": "Validator directory", "url": "https://unmaskcrypto.io/validators" },
+        { "label": "FirstBlock validator profile", "url": "https://unmaskcrypto.io/firstblock" }
+      ],
+      "maintainer": {
+        "name": "FirstBlock"
+      },
+      "aliases": [
+        "Unmask",
+        "FirstBlock",
+        "First Block"
+      ],
+      "validatorMoniker": "⬢ 𝐅𝐢𝐫𝐬𝐭𝐁𝐥𝐨𝐜𝐤 | Unmask ⬢"
     },
     {
       "id": "gl1x-chess",
@@ -81,12 +141,21 @@
       "icon": [
         { "tag": "path", "d": "M5 21h14M7 17h10l-2-5 2-3-2-3h-3l-3 3-2 1 1 3 3-1-2 5" }
       ],
-      "maintainer": { "name": "GL1X" },
+      "maintainer": {
+        "name": "GL1X"
+      },
       "sources": [
         { "url": "https://gl1x.com/docs/paper-chess", "label": "GL1X interface and inference documentation" },
         { "url": "https://genesisl1.com/chess.html", "label": "Original Genesis L1 Chess demonstration" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "resources": [
+        { "label": "Original Genesis L1 Chess", "url": "https://genesisl1.com/chess.html" }
+      ]
     },
     {
       "id": "gl1x-api-reference",
@@ -98,7 +167,14 @@
       "url": "https://gl1x.com/api-reference",
       "icon": [
         { "tag": "path", "d": "m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16" }
-      ]
+      ],
+      "classifications": [
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1x.com/docs/api", "label": "GL1X Genesis L1 API guide" }
+      ],
+      "developer": "GL1X"
     },
     {
       "id": "gl1x-mcp",
@@ -113,7 +189,15 @@
         { "tag": "rect", "x": "15", "y": "3", "width": "6", "height": "6", "rx": "1" },
         { "tag": "rect", "x": "15", "y": "15", "width": "6", "height": "6", "rx": "1" },
         { "tag": "path", "d": "M9 12h3m0-6h3m-3 12h3M12 6v12" }
-      ]
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1x.com/docs/mcp", "label": "GL1X ledger tools and read-only MCP documentation" }
+      ],
+      "developer": "GL1X"
     },
     {
       "id": "gl1x-molnft-search",
@@ -126,7 +210,15 @@
       "icon": [
         { "tag": "circle", "cx": "10", "cy": "10", "r": "6" },
         { "tag": "path", "d": "m14.5 14.5 5 5M7 10h6m-3-3v6" }
-      ]
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1x.com/docs/molnft", "label": "Genesis L1 MolNFT records and search documentation" }
+      ],
+      "developer": "GL1X"
     },
     {
       "id": "gl1x-ibc-transfers",
@@ -138,7 +230,15 @@
       "url": "https://gl1x.com/ibc-transfers",
       "icon": [
         { "tag": "path", "d": "M4 8h16m-4-4 4 4-4 4M20 16H4m4-4-4 4 4 4" }
-      ]
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1x.com/docs/api", "label": "Genesis L1 IBC transfer indexing and API documentation" }
+      ],
+      "developer": "GL1X"
     },
     {
       "id": "gl1x-docs",
@@ -150,7 +250,14 @@
       "url": "https://gl1x.com/docs",
       "icon": [
         { "tag": "path", "d": "M4 5h5a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zm16 0h-5a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h5z" }
-      ]
+      ],
+      "classifications": [
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1x.com/docs", "label": "GL1X documentation and Genesis L1 scope" }
+      ],
+      "developer": "GL1X"
     },
     {
       "id": "genesis-staking",
@@ -162,6 +269,13 @@
       "url": "https://genesisl1.com/stake.html",
       "icon": [
         { "tag": "path", "d": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/stake.html", "label": "Genesis L1 staking interface and supported actions" }
       ]
     },
     {
@@ -176,6 +290,12 @@
         { "tag": "rect", "x": "2", "y": "4", "width": "20", "height": "16", "rx": "2" },
         { "tag": "line", "x1": "2", "y1": "10", "x2": "22", "y2": "10" },
         { "tag": "circle", "cx": "16", "cy": "15", "r": "1" }
+      ],
+      "classifications": [
+        "supports"
+      ],
+      "sources": [
+        { "url": "https://unmaskcrypto.io/firstblock", "label": "Documented use of Keplr for Genesis L1 staking" }
       ]
     },
     {
@@ -190,6 +310,13 @@
         { "tag": "polygon", "points": "12 2 2 7 12 12 22 7 12 2" },
         { "tag": "polyline", "points": "2 17 12 22 22 17" },
         { "tag": "polyline", "points": "2 12 12 17 22 12" }
+      ],
+      "classifications": [
+        "supports"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/ecosystem.html", "label": "Genesis L1 EVM wallet guidance" },
+        { "url": "https://support.metamask.com/configure/networks/how-to-add-a-custom-network-rpc", "label": "MetaMask custom network support" }
       ]
     },
     {
@@ -207,6 +334,12 @@
         { "tag": "polyline", "points": "21 16 21 21 16 21" },
         { "tag": "line", "x1": "15", "y1": "15", "x2": "21", "y2": "21" },
         { "tag": "line", "x1": "4", "y1": "4", "x2": "9", "y2": "9" }
+      ],
+      "classifications": [
+        "supports"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/swap.html", "label": "Genesis L1 documentation for the Osmosis IBC route" }
       ]
     },
     {
@@ -221,12 +354,18 @@
       "icon": [
         { "tag": "path", "d": "M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" },
         { "tag": "path", "d": "M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" }
+      ],
+      "classifications": [
+        "supports"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://chainlist.org/chain/29" }
       ]
     },
     {
       "id": "genesis-evm-rpc",
       "name": "Genesis EVM JSON-RPC",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "EVM RPC",
       "description": "Public Genesis L1 EVM endpoint. Use JSON-RPC POST requests from an Ethereum client.",
       "endpoint": "rpc.genesisl1.org",
@@ -235,12 +374,19 @@
       "icon": [
         { "tag": "polyline", "points": "4 17 10 11 4 5" },
         { "tag": "line", "x1": "12", "y1": "19", "x2": "20", "y2": "19" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://chainlist.org/chain/29" }
       ]
     },
     {
       "id": "cosmos-rest-lcd",
       "name": "Cosmos REST API (LCD)",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Cosmos REST",
       "description": "Swagger interface for the Genesis L1 Cosmos REST API, including staking, bank supply, and governance queries.",
       "endpoint": "1317.genesisl1.org/swagger/",
@@ -251,12 +397,19 @@
         { "tag": "rect", "x": "2", "y": "14", "width": "20", "height": "8", "rx": "2", "ry": "2" },
         { "tag": "line", "x1": "6", "y1": "6", "x2": "6.01", "y2": "6" },
         { "tag": "line", "x1": "6", "y1": "18", "x2": "6.01", "y2": "18" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://1317.genesisl1.org/swagger/" }
       ]
     },
     {
       "id": "tendermint-consensus-rpc",
       "name": "Tendermint Consensus RPC",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Consensus RPC",
       "description": "Direct Tendermint RPC (:26657) and WebSocket (/websocket) for real-time block streaming and validator consensus queries.",
       "endpoint": "26657.genesisl1.org",
@@ -264,6 +417,13 @@
       "linkLabel": "Open Tendermint RPC in a new tab",
       "icon": [
         { "tag": "polyline", "points": "22 12 18 12 15 21 9 3 6 12 2 12" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "label": "Public resource or documentation", "url": "https://26657.genesisl1.org" }
       ]
     },
     {
@@ -279,6 +439,12 @@
         { "tag": "circle", "cx": "12", "cy": "12", "r": "10" },
         { "tag": "line", "x1": "2", "y1": "12", "x2": "22", "y2": "12" },
         { "tag": "path", "d": "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }
+      ],
+      "classifications": [
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/ecosystem.html", "label": "Genesis L1 application and infrastructure directory" }
       ]
     },
     {
@@ -300,6 +466,13 @@
         { "tag": "line", "x1": "20", "y1": "14", "x2": "23", "y2": "14" },
         { "tag": "line", "x1": "1", "y1": "9", "x2": "4", "y2": "9" },
         { "tag": "line", "x1": "1", "y1": "14", "x2": "4", "y2": "14" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://crypto.gl1f.com", "label": "GL1F Crypto model publishing on Genesis L1" }
       ]
     },
     {
@@ -318,7 +491,13 @@
       "sources": [
         { "url": "https://l1coin.com/", "label": "L1 Coin network desk and linked interfaces" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "aliases": [
+        "L1 Coin Network Desk"
+      ]
     },
     {
       "id": "genesisl1-forest",
@@ -331,6 +510,19 @@
       "linkLabel": "Open GenesisL1 Forest in a new tab",
       "icon": [
         { "tag": "path", "d": "M12 22s-8-4-8-10V5l8-3 8 3v7c0 6-8 10-8 10z" }
+      ],
+      "relatedRecords": [
+        { "id": "gl1f-ml-studio", "relationship": "Related crypto model studio" }
+      ],
+      "aliases": [
+        "GL1F"
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://gl1f.com", "label": "Genesis L1 model minting and inference" }
       ]
     },
     {
@@ -345,6 +537,13 @@
         { "tag": "circle", "cx": "12", "cy": "12", "r": "10" },
         { "tag": "path", "d": "M8 12h8" },
         { "tag": "path", "d": "M12 8v8" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/ecosystem.html", "label": "Genesis L1 molecular data and on-chain storage overview" }
       ]
     },
     {
@@ -358,6 +557,13 @@
       "icon": [
         { "tag": "rect", "x": "3", "y": "11", "width": "18", "height": "11", "rx": "2" },
         { "tag": "path", "d": "M7 11V7a5 5 0 0 1 10 0v4" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/ecosystem.html", "label": "Genesis L1 encrypted IP and on-chain storage overview" }
       ]
     },
     {
@@ -377,11 +583,16 @@
         { "tag": "path", "d": "M2 12h3" },
         { "tag": "path", "d": "M19 12h3" }
       ],
-      "maintainer": { "name": "Decentralized Science Labs LLC" },
+      "maintainer": {
+        "name": "Decentralized Science Labs LLC"
+      },
       "repository": "https://github.com/GenesisL1/Broccoli",
       "sources": [
         { "url": "https://genesisl1.com/broccoli.html", "label": "Project overview" },
-        { "url": "https://github.com/GenesisL1/Broccoli", "label": "Source and search interface documentation" }
+        { "url": "https://github.com/GenesisL1/Broccoli/blob/main/README.md#part-of-genesisl1", "label": "Genesis L1 development and GL1X literature search integration" }
+      ],
+      "classifications": [
+        "built-for"
       ],
       "verifiedOn": "2026-12-08"
     },
@@ -395,6 +606,13 @@
       "url": "https://genesisl1.com/gov.html",
       "icon": [
         { "tag": "path", "d": "M12 3l7 4v5c0 5-3.5 9-7 9s-7-4-7-9V7l7-4z" }
+      ],
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/ecosystem.html", "label": "Genesis L1 on-chain proposal and voting interface" }
       ]
     },
     {
@@ -416,7 +634,11 @@
         { "url": "https://github.com/GenesisL1/genesisl1-base-hyperlane-bridge", "label": "Community route configuration" },
         { "url": "https://l1coin.com/bridge.html", "label": "Related Web3Desk interface" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ]
     },
     {
       "id": "genesisl1-swap",
@@ -429,6 +651,12 @@
       "icon": [
         { "tag": "path", "d": "M7 16V4m0 0L3 8m4-4l4 4" },
         { "tag": "path", "d": "M17 8v12m0 0l4-4m-4 4l-4-4" }
+      ],
+      "classifications": [
+        "built-for"
+      ],
+      "sources": [
+        { "url": "https://genesisl1.com/swap.html", "label": "Genesis L1 swap routes on Osmosis and Base" }
       ]
     },
     {
@@ -447,14 +675,26 @@
       ],
       "entityType": "application",
       "sources": [
-        { "url": "https://mainnet.explorer.liveraven.net/", "label": "Explorer and published network configuration" }
+        { "url": "https://mainnet.explorer.liveraven.net/", "label": "Explorer and published network configuration" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper1tv0lsr5dnhmm3gxkg7dkklytkfdvjys0n9xzj3", "label": "Indexed LiveRaveN validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "supports"
+      ],
+      "maintainer": {
+        "name": "LiveRaveN"
+      },
+      "validatorMoniker": "LiveRaveN",
+      "aliases": [
+        "Live Raven"
+      ]
     },
     {
       "id": "community-api",
       "name": "Genesis L1 Community API",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Community REST",
       "description": "A community-supported REST endpoint for Genesis L1. The link opens the public node information response.",
       "endpoint": "api.genesisl1.org",
@@ -472,12 +712,16 @@
         { "url": "https://api.genesisl1.org/cosmos/base/tendermint/v1beta1/node_info", "label": "Public node information" },
         { "url": "https://explorer.anode.team/main/genesisl1/governance/140/", "label": "Genesis L1 governance proposal 140" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ]
     },
     {
       "id": "genesisd",
       "name": "genesisd",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Node Software",
       "description": "Node software for the Genesis L1 Cosmos SDK and EVM network. Browse the source repository, node setup documentation, and releases.",
       "endpoint": "github.com/GenesisL1/genesis-crypto",
@@ -494,12 +738,18 @@
         { "url": "https://github.com/GenesisL1/genesis-crypto", "label": "Genesis L1 node source and setup documentation" },
         { "url": "https://github.com/GenesisL1/genesis-crypto/releases/tag/v1.6.2.1", "label": "Node release v1.6.2.1" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "maintainer": {
+        "name": "GenesisL1 contributors"
+      }
     },
     {
       "id": "phaseflow",
       "name": "Helyx Phaseflow",
-      "category": "network-tools",
+      "category": "validator-node-tools",
       "badge": "Consensus Observatory",
       "description": "Observe Genesis L1 consensus, replay recordings, and explore historical block and validator participation data.",
       "endpoint": "phaseflow.helyxlab.workers.dev",
@@ -512,9 +762,23 @@
       "entityType": "application",
       "repository": "https://github.com/HelyxLab/phaseflow",
       "sources": [
-        { "url": "https://github.com/HelyxLab/phaseflow", "label": "Phaseflow workflows and evidence limits" }
+        { "url": "https://github.com/HelyxLab/phaseflow", "label": "Phaseflow workflows and evidence limits" },
+        { "url": "https://unmaskcrypto.io/validators", "label": "Indexed Helyx validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "maintainer": {
+        "name": "HelyxLab"
+      },
+      "communityIdentity": "✦Helyx✦",
+      "validatorMoniker": "✦Helyx✦",
+      "aliases": [
+        "Helyx",
+        "Helyx Lab"
+      ]
     },
     {
       "id": "thirdweb-genesisl1",
@@ -534,7 +798,13 @@
       "sources": [
         { "url": "https://thirdweb.com/genesis-l1", "label": "thirdweb Genesis L1 network profile" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "supports"
+      ],
+      "maintainer": {
+        "name": "thirdweb"
+      }
     },
     {
       "id": "cipher-nodes",
@@ -551,9 +821,18 @@
       ],
       "entityType": "service",
       "sources": [
-        { "url": "https://ciphernodes.xyz/", "label": "Cipher Nodes validator site and resource hub" }
+        { "url": "https://ciphernodes.xyz/", "label": "Cipher Nodes validator site and resource hub" },
+        { "url": "https://explorer.anode.team/main/genesisl1/validators/", "label": "Indexed Cipher Nodes validator address and moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "developer": "Cipher Nodes",
+      "validatorMoniker": "⚡CipherNodes⚡",
+      "aliases": [
+        "CipherNodes"
+      ]
     },
     {
       "id": "anode",
@@ -574,14 +853,29 @@
       ],
       "sources": [
         { "url": "https://explorer.anode.team/main/genesisl1/", "label": "Genesis L1 explorer dashboard" },
-        { "url": "https://explorer.anode.team/main/genesisl1/uptime/", "label": "Recent validator signing view" }
+        { "url": "https://explorer.anode.team/main/genesisl1/uptime/", "label": "Recent validator signing view" },
+        { "url": "https://gl1x.com/validator/genesisvaloper1jxyxqzs0eg53gf2vjs5ekx7ewgduf4gqcpay30", "label": "AlxVoy ANODE.TEAM validator record" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "resources": [
+        { "label": "Validator signing view", "url": "https://explorer.anode.team/main/genesisl1/uptime/" }
+      ],
+      "maintainer": {
+        "name": "ANODE.TEAM"
+      },
+      "validatorMoniker": "AlxVoy ⚡ ANODE.TEAM",
+      "aliases": [
+        "AlxVoy Anode Team"
+      ]
     },
     {
       "id": "anode-services",
       "name": "ANODE.TEAM Genesis L1 Node Resources",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Node Setup Guide",
       "description": "Documentation for setting up and synchronizing a Genesis L1 node, with endpoint, peer, and snapshot references.",
       "endpoint": "anode.team/GenesisL1/",
@@ -596,14 +890,25 @@
         { "id": "anode", "relationship": "Genesis L1 explorer from the same operator" }
       ],
       "sources": [
-        { "url": "https://anode.team/GenesisL1/", "label": "ANODE.TEAM node setup and sync documentation" }
+        { "url": "https://anode.team/GenesisL1/", "label": "ANODE.TEAM node setup and sync documentation" },
+        { "url": "https://gl1x.com/validator/genesisvaloper1jxyxqzs0eg53gf2vjs5ekx7ewgduf4gqcpay30", "label": "AlxVoy ANODE.TEAM validator record" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "maintainer": {
+        "name": "ANODE.TEAM"
+      },
+      "validatorMoniker": "AlxVoy ⚡ ANODE.TEAM",
+      "aliases": [
+        "AlxVoy Anode Team"
+      ]
     },
     {
       "id": "lcserve-infra",
       "name": "LCserve EVM RPC",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "EVM JSON-RPC",
       "description": "A public EVM JSON-RPC endpoint for Genesis L1, chain ID 29. Use it with an Ethereum JSON-RPC client.",
       "endpoint": "api.lcserve.net",
@@ -618,12 +923,16 @@
         { "url": "https://api.lcserve.net/", "label": "JSON-RPC endpoint checked with eth_chainId" },
         { "url": "https://chainlist.org/chain/29", "label": "Genesis L1 EVM chain profile" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ]
     },
     {
       "id": "basement",
       "name": "BasementNodes Genesis L1 Snapshots",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Snapshot Directory",
       "description": "A public Genesis L1 node snapshot directory referenced by the Genesis L1 node setup documentation.",
       "endpoint": "ftp.basementnodes.ca/snapshots/gl1/",
@@ -634,13 +943,27 @@
       ],
       "entityType": "service",
       "relatedRecords": [
-        { "id": "genesisd", "relationship": "Node setup documentation references the snapshot" }
+        { "id": "genesisd", "relationship": "Node setup documentation" },
+        { "id": "cordtus-validator-monitoring", "relationship": "BasementNodes monitoring reference" },
+        { "id": "cordtus-txfees", "relationship": "BasementNodes fee analysis reference" }
       ],
       "sources": [
         { "url": "https://ftp.basementnodes.ca/snapshots/gl1/", "label": "Genesis L1 snapshot directory" },
-        { "url": "https://github.com/GenesisL1/genesis-crypto/blob/main/README.md", "label": "Genesis L1 node setup and snapshot reference" }
+        { "url": "https://github.com/GenesisL1/genesis-crypto/blob/main/README.md", "label": "Genesis L1 node setup and snapshot reference" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper189fpxmwddv263uteuna9hjrvqf8wj94nwerqht", "label": "Indexed BasementNodes validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "maintainer": {
+        "name": "BasementNodes"
+      },
+      "validatorMoniker": "Basement⚡Nodes",
+      "aliases": [
+        "Basement Nodes"
+      ]
     },
     {
       "id": "stavr-explorer",
@@ -657,9 +980,20 @@
       ],
       "entityType": "external_integration",
       "sources": [
-        { "url": "https://explorer.stavr.tech/Genesisl1", "label": "STAVR Genesis L1 dashboard and chain details" }
+        { "url": "https://explorer.stavr.tech/Genesisl1", "label": "STAVR Genesis L1 dashboard and chain details" },
+        { "url": "https://explorer.anode.team/main/genesisl1/validators/", "label": "Indexed STAVR validator moniker" },
+        { "url": "https://community.agoric.com/t/validator-profile-stavr/555", "label": "STAVR operator profile and public domain" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "supports"
+      ],
+      "developer": "STAVR",
+      "validatorMoniker": "🔥STAVR🔥 REStake ON✅",
+      "aliases": [
+        "STAVR REStake ON"
+      ]
     },
     {
       "id": "atomscan-genesisl1",
@@ -677,7 +1011,11 @@
       "sources": [
         { "url": "https://atomscan.com/genesisl1", "label": "ATOMScan Genesis L1 network page" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "supports"
+      ]
     },
     {
       "id": "pingpub-cosmoscan",
@@ -697,7 +1035,11 @@
         { "url": "https://cosmoscan.com/genesisl1", "label": "Cosmoscan Genesis L1 deployment" },
         { "url": "https://cosmoscan.com/genesisl1/blocks", "label": "Cosmoscan Genesis L1 block view" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "supports"
+      ]
     },
     {
       "id": "cosmos-directory-registry",
@@ -718,12 +1060,15 @@
         { "url": "https://chains.cosmos.directory/genesisl1", "label": "Cosmos Directory chain metadata API" },
         { "url": "https://github.com/cosmos/chain-registry/blob/master/genesisl1/chain.json", "label": "Upstream Cosmos Chain Registry metadata" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "supports"
+      ]
     },
     {
       "id": "aviaone-docs",
       "name": "AviaOne Genesis L1 Documentation",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Third-Party Docs",
       "description": "A third-party guide to Genesis L1 node setup, synchronization, configuration, endpoints, and explorer links.",
       "endpoint": "aviaone.com/blockchains-service",
@@ -736,12 +1081,15 @@
       "sources": [
         { "url": "https://aviaone.com/blockchains-service/genesisl1-genesis_29-2.html", "label": "AviaOne Genesis L1 technical reference" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ]
     },
     {
       "id": "cordtus-validator-monitoring",
       "name": "BasementNodes Validator Monitoring",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Monitoring Reference",
       "description": "Cordtus's Grafana dashboard and Prometheus configuration for CometBFT and Cosmos SDK nodes, with documented settings for genesisd.",
       "endpoint": "gist.github.com/Cordtus",
@@ -751,11 +1099,22 @@
         { "tag": "path", "d": "M6 12h3l2-4 2 6 2-3h3M12 17v4M8 21h8" }
       ],
       "entityType": "tool",
-      "maintainer": { "name": "BasementNodes" },
+      "maintainer": {
+        "name": "BasementNodes"
+      },
       "sources": [
-        { "url": "https://gist.github.com/Cordtus/d607ca4bfea6cdf81bd80d25e941797e/d1a5925d27aeaaf70dd3e3c91379cc34c5ff4b75", "label": "Cordtus's monitoring reference at the reviewed revision" }
+        { "url": "https://gist.github.com/Cordtus/d607ca4bfea6cdf81bd80d25e941797e/d1a5925d27aeaaf70dd3e3c91379cc34c5ff4b75", "label": "Cordtus's monitoring reference at the reviewed revision" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper189fpxmwddv263uteuna9hjrvqf8wj94nwerqht", "label": "Indexed BasementNodes validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "supports"
+      ],
+      "sourceAuthor": "Cordtus",
+      "validatorMoniker": "Basement⚡Nodes",
+      "aliases": [
+        "Basement Nodes"
+      ]
     },
     {
       "id": "cordtus-txfees",
@@ -769,11 +1128,22 @@
         { "tag": "path", "d": "M6 3h12v17l-3-2-3 2-3-2-3 2zM9 7h6m-6 4h6m-6 4h3" }
       ],
       "entityType": "cli",
-      "maintainer": { "name": "BasementNodes" },
+      "maintainer": {
+        "name": "BasementNodes"
+      },
       "sources": [
-        { "url": "https://gist.github.com/Cordtus/4a5a184cd1a5103dbc5dddddfb8cfcd0/d0f569aa38379457805df7360f678718c76de039", "label": "Cordtus's txfees reference and Genesis L1 example at the reviewed revision" }
+        { "url": "https://gist.github.com/Cordtus/4a5a184cd1a5103dbc5dddddfb8cfcd0/d0f569aa38379457805df7360f678718c76de039", "label": "Cordtus's txfees reference and Genesis L1 example at the reviewed revision" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper189fpxmwddv263uteuna9hjrvqf8wj94nwerqht", "label": "Indexed BasementNodes validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "supports"
+      ],
+      "sourceAuthor": "Cordtus",
+      "validatorMoniker": "Basement⚡Nodes",
+      "aliases": [
+        "Basement Nodes"
+      ]
     },
     {
       "id": "gl1-seq",
@@ -787,7 +1157,9 @@
         { "tag": "path", "d": "M5 3h11l3 3v15H5zM15 3v4h4M8 10h8m-8 4h5m-5 4h8" }
       ],
       "entityType": "software",
-      "maintainer": { "name": "Bioinformatics LLC" },
+      "maintainer": {
+        "name": "Bioinformatics LLC"
+      },
       "repository": "https://github.com/GenesisL1/gl1-seq",
       "relatedRecords": [
         { "id": "gl1-atlas", "relationship": "Browser atlas using gl1-seq" }
@@ -795,7 +1167,14 @@
       "sources": [
         { "url": "https://github.com/GenesisL1/gl1-seq", "label": "Specification, reference implementations and developer attribution" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "aliases": [
+        "GL1ENCv2"
+      ]
     },
     {
       "id": "gl1-atlas",
@@ -809,7 +1188,9 @@
         { "tag": "path", "d": "M4 4h16v16H4zM4 9h16M9 9v11m3-7h5m-5 3h4" }
       ],
       "entityType": "application",
-      "maintainer": { "name": "Bioinformatics LLC and Decentralized Science Labs LLC" },
+      "maintainer": {
+        "name": "Bioinformatics LLC and Decentralized Science Labs LLC"
+      },
       "relatedRecords": [
         { "id": "gl1-seq", "relationship": "Underlying sequence specification and toolkit" }
       ],
@@ -817,7 +1198,14 @@
         { "url": "https://web3.gl1-seq.com/docs.html", "label": "Atlas documentation" },
         { "url": "https://web3.gl1-seq.com/terms.html", "label": "Publisher attribution and data scope" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "aliases": [
+        "GL1 Atlas"
+      ]
     },
     {
       "id": "birds-dragons",
@@ -831,16 +1219,25 @@
         { "tag": "path", "d": "M3 8l5 2 4 5 4-5 5-2-3 7-6 4-6-4zM9 6l3 2 3-2" }
       ],
       "entityType": "application",
-      "maintainer": { "name": "Decentralized Science Labs" },
+      "maintainer": {
+        "name": "Decentralized Science Labs"
+      },
       "sources": [
         { "url": "https://birdsanddragons.com/about/", "label": "Archive scope and publisher attribution" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "resources": [
+        { "label": "CryptoBirds collection", "url": "https://birdsanddragons.com/birds/" },
+        { "label": "CryptoDragons collection", "url": "https://birdsanddragons.com/dragons/" }
+      ]
     },
     {
       "id": "firsttensor",
       "name": "FirstTensor Genesis L1 Infrastructure",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Validator Resources",
       "description": "FirstTensor’s Genesis L1 validator and infrastructure page, with public API and RPC references.",
       "endpoint": "firsttensor.com/networks/genesisl1",
@@ -849,13 +1246,25 @@
         { "tag": "path", "d": "M4 5h16v5H4zm0 9h16v5H4zm3-7h2m-2 9h2m4-4h4" }
       ],
       "entityType": "service",
-      "maintainer": { "name": "FirstTensor" },
+      "maintainer": {
+        "name": "FirstTensor"
+      },
       "validatorMoniker": "FirstTensor.com",
       "sources": [
         { "url": "https://firsttensor.com/networks/genesisl1", "label": "Operator resources" },
         { "url": "https://unmaskcrypto.io/validators", "label": "Indexed validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "resources": [
+        { "label": "Address converter", "url": "https://firsttensor.com/networks/genesisl1/converter" },
+        { "label": "Staking calculator", "url": "https://firsttensor.com/networks/genesisl1/staking-calculator" }
+      ],
+      "aliases": [
+        "First Tensor"
+      ]
     },
     {
       "id": "utsa-explorer",
@@ -869,7 +1278,9 @@
         { "tag": "path", "d": "M3 5h18v14H3zm4 10 3-3 3 2 4-5m-10 8h10" }
       ],
       "entityType": "application",
-      "maintainer": { "name": "UTSA" },
+      "maintainer": {
+        "name": "UTSA"
+      },
       "validatorMoniker": "𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀",
       "relatedRecords": [
         { "id": "utsa-services", "relationship": "Operator’s node resources" }
@@ -878,12 +1289,22 @@
         { "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1", "label": "Operator documentation links the explorer route" },
         { "url": "https://unmaskcrypto.io/validators/genesisvaloper1afvvw56w2uq64qmsurawkxdhu9r98e5ue2kthq", "label": "Indexed validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "supports"
+      ],
+      "resources": [
+        { "label": "Consensus view", "url": "https://explorer.utsa.tech/networks/genesisl1-mainnet/consensus" }
+      ],
+      "aliases": [
+        "lesnik UTSA"
+      ]
     },
     {
       "id": "utsa-services",
       "name": "UTSA Genesis L1 Node Resources",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Node Setup Guide",
       "description": "UTSA’s Genesis L1 guide to node setup, peering, network files, and public endpoints.",
       "endpoint": "utsa.gitbook.io/services/mainnet/genesis-l1",
@@ -892,20 +1313,29 @@
         { "tag": "path", "d": "M5 4h14v16H5zm3 4h8m-8 4h8m-8 4h4m5 0h1" }
       ],
       "entityType": "documentation",
-      "maintainer": { "name": "UTSA" },
+      "maintainer": {
+        "name": "UTSA"
+      },
       "validatorMoniker": "𝐥𝐞𝐬𝐧𝐢𝐤 | 𝐔𝐓𝐒𝐀",
       "relatedRecords": [
         { "id": "utsa-explorer", "relationship": "Explorer linked from the operator guide" }
       ],
       "sources": [
-        { "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1", "label": "Operator guide and documented service references" }
+        { "url": "https://utsa.gitbook.io/services/mainnet/genesis-l1", "label": "Operator guide and documented service references" },
+        { "url": "https://unmaskcrypto.io/validators/genesisvaloper1afvvw56w2uq64qmsurawkxdhu9r98e5ue2kthq", "label": "Indexed validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "aliases": [
+        "lesnik UTSA"
+      ]
     },
     {
       "id": "vicky-infra",
       "name": "Vicky_Pulsican Genesis L1 Infrastructure",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "Endpoint Directory",
       "description": "An operator-maintained directory of Genesis L1 RPC, REST, EVM JSON-RPC, and WebSocket endpoints.",
       "endpoint": "github.com/VickyPulsican/GenesisL1-Infrastructure",
@@ -914,17 +1344,27 @@
         { "tag": "path", "d": "M5 5h5v5H5zm9 0h5v5h-5zM9 15h6v5H9zm-1-5v3h8v-3m-4 3v2" }
       ],
       "entityType": "documentation",
-      "maintainer": { "name": "Vicky_Pulsican" },
+      "maintainer": {
+        "name": "Vicky_Pulsican"
+      },
       "repository": "https://github.com/VickyPulsican/GenesisL1-Infrastructure",
       "sources": [
-        { "url": "https://github.com/VickyPulsican/GenesisL1-Infrastructure", "label": "Operator attribution and published endpoint directory" }
+        { "url": "https://github.com/VickyPulsican/GenesisL1-Infrastructure", "label": "Operator attribution and published endpoint directory" },
+        { "url": "https://unmaskcrypto.io/validators", "label": "Indexed Vicky_Pulsican validator address and moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ],
+      "validatorMoniker": "Vicky_Pulsican",
+      "aliases": [
+        "Vicky Pulsican"
+      ]
     },
     {
       "id": "liveraven-archive",
       "name": "LiveRaveN Genesis L1 Archive RPC",
-      "category": "dev",
+      "category": "validator-node-tools",
       "badge": "History RPC",
       "description": "LiveRaveN’s Genesis L1 Tendermint RPC endpoint for historical block lookups.",
       "endpoint": "gl1x-archive.rpc.liveraven.net/status",
@@ -933,7 +1373,9 @@
         { "tag": "path", "d": "M4 5h16v4H4zm2 4v11h12V9m-9 4h6m-6 3h4" }
       ],
       "entityType": "service",
-      "maintainer": { "name": "LiveRaveN" },
+      "maintainer": {
+        "name": "LiveRaveN"
+      },
       "validatorMoniker": "LiveRaveN",
       "relatedRecords": [
         { "id": "liveraven-explorer", "relationship": "Separate LiveRaveN explorer interface" }
@@ -943,7 +1385,14 @@
         { "url": "https://gl1x-archive.rpc.liveraven.net/block?height=2000000", "label": "Historical block verified at height 2000000" },
         { "url": "https://unmaskcrypto.io/validators/genesisvaloper1tv0lsr5dnhmm3gxkg7dkklytkfdvjys0n9xzj3", "label": "Indexed validator moniker" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-on",
+        "built-for"
+      ],
+      "aliases": [
+        "Live Raven"
+      ]
     },
     {
       "id": "chessnetv2",
@@ -957,7 +1406,9 @@
         { "tag": "path", "d": "M4 4h16v16H4zm8 0v16M4 12h16m-14-6h4v4H6zm8 8h4v4h-4z" }
       ],
       "entityType": "application",
-      "maintainer": { "name": "GenesisL1" },
+      "maintainer": {
+        "name": "GenesisL1"
+      },
       "relatedRecords": [
         { "id": "gl1x-chess", "relationship": "Separate GL1X chess interface" }
       ],
@@ -965,7 +1416,10 @@
         { "url": "https://genesisl1.com/chessnetv2.html", "label": "GenesisL1 publication and embedded ChessNetV2 configuration" },
         { "url": "https://genesisl1.com/chess.html", "label": "Original Genesis L1 Chess interface" }
       ],
-      "verifiedOn": "2026-12-08"
+      "verifiedOn": "2026-12-08",
+      "classifications": [
+        "built-for"
+      ]
     }
   ]
 }

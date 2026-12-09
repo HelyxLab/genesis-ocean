@@ -22,7 +22,7 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 - **Universe** — Explore active validators, delegator clusters and associated transactions in 3D. The network core responds to new blocks.
 - **Uptime** — Inspect recent validator signatures and a separate slashing-based uptime percentage.
 - **Community Pool** — View balances, historical comparisons and governance spending proposals.
-- **Apps** — Discover Genesis L1 applications, wallets, scientific projects and developer resources.
+- **Ecosystem Directory** — Search Genesis L1 applications, wallets, scientific projects and developer resources.
 - **Helyx** — Learn about the independent validator, its infrastructure and projects.
 
 <details>
@@ -40,7 +40,7 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 </details>
 
 <details>
-<summary>Apps</summary>
+<summary>Ecosystem Directory in v1.0.0</summary>
 
 <img src="docs/media/apps.png" alt="Genesis L1 ecosystem application directory" width="900">
 

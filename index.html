@@ -26,7 +26,7 @@
           <button class="nav-link is-active" type="button" data-section="universe" aria-current="page">Universe</button>
           <button class="nav-link" type="button" data-section="uptime">Uptime</button>
           <button class="nav-link" type="button" data-section="community-pool">Community Pool</button>
-          <button class="nav-link" type="button" data-section="apps">Apps</button>
+          <button class="nav-link" type="button" data-section="apps">Ecosystem Directory</button>
           <button class="nav-link" type="button" data-section="helyx">Helyx</button>
         </nav>
         <span class="network-label"><span>GENESIS L1</span><span class="connection-status" data-connection-status data-state="connecting"><span class="status-dot" aria-hidden="true"></span><span data-connection-label>Connecting</span></span></span>
@@ -150,21 +150,28 @@
         <section class="view-section" id="apps" data-view="apps" aria-labelledby="apps-title" hidden>
           <div class="section-heading">
             <div>
-              <p class="eyebrow">EXPLORE THE ECOSYSTEM</p>
-              <h1 id="apps-title">Apps</h1>
-              <p class="section-description">Verified applications, tools, and resources for the Genesis L1 ecosystem.</p>
+              <h1 id="apps-title">Ecosystem Directory</h1>
+              <p class="section-description">Discover applications, research projects, and tools across Genesis L1.</p>
             </div>
           </div>
 
           <div class="apps-container">
-            <nav class="apps-filter-bar" role="toolbar" aria-label="Filter ecosystem apps by category">
+            <div class="apps-search">
+              <label for="apps-search">Search resources</label>
+              <div class="apps-search-controls">
+                <input id="apps-search" type="search" data-apps-search placeholder="Project, maintainer, or category" aria-controls="apps-results">
+                <button class="apps-filter-btn" type="button" data-apps-clear>Clear filters</button>
+              </div>
+            </div>
+            <div class="apps-filter-bar" role="group" aria-label="Filter resources by category">
               <!-- ecosystem:filters -->
-            </nav>
+            </div>
+              <!-- ecosystem:count -->
 
-            <div class="apps-grid" role="region" aria-label="Ecosystem applications and tools">
+            <div class="apps-grid" id="apps-results" role="region" aria-label="Ecosystem resources">
               <!-- ecosystem:cards -->
 
-              <p class="apps-empty-state" data-apps-empty hidden>No applications found in this category.</p>
+              <p class="apps-empty-state" data-apps-empty hidden>No resources match these filters. Try another search or clear the filters.</p>
             </div>
           </div>
         </section>
