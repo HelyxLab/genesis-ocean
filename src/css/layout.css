@@ -26,8 +26,8 @@ h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spac
 .panel-symbol { color: var(--color-accent); font-size: 27px; }
 .empty-panel h2 { margin: 20px 0 8px; font-size: 18px; font-weight: 500; }
 .empty-panel p { max-width: 430px; margin: 0; color: var(--color-muted); font-size: 13px; line-height: 1.8; }
-.site-footer { min-height: 66px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-line); color: #899793; font-size: 11px; }
-.footer-caption { color: #5e6d69; font-size: 9px; }
+.site-footer { min-height: 66px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--color-line); gap: 4px 16px; flex-wrap: wrap; padding-block: 8px; color: var(--color-muted); font-size: 11px; }
+.footer-caption { color: inherit; font-size: 9px; }
 @media (max-width: 900px) {
   .site-header { min-height: 0; padding-block: 20px 14px; flex-wrap: wrap; gap: 16px; }
   .brand { flex: 1; }
@@ -41,8 +41,6 @@ h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spac
   .section-heading { margin-bottom: 22px; }
   .section-description { max-width: 300px; font-size: 13px; line-height: 1.6; }
   .empty-panel { min-height: 290px; padding: 28px 20px; }
-  .site-footer { min-height: 64px; gap: 16px; }
-  .footer-caption { max-width: 145px; text-align: right; line-height: 1.7; }
 }
 @media (max-width: 380px) {
   .app-shell { width: calc(100% - 28px); }
@@ -59,8 +57,19 @@ h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spac
   line-height: 1.8;
 }
 
-.footer-links a {
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
   transition: color .15s ease;
+}
+
+.site-footer .lab-signature { margin-inline-start: auto; }
+.site-footer .lab-signature a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .footer-links a:hover {
@@ -76,8 +85,5 @@ h1 { margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; letter-spac
     padding-block: 16px;
   }
 
-  .footer-caption {
-    max-width: none;
-    text-align: left;
-  }
+  .site-footer .lab-signature { margin-inline-start: 0; }
 }

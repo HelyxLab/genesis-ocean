@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2
+
+- Standardize the HelyxLab signature on the main and legal pages.
+- Build canonical and social metadata, sitemap, crawler rules and Search Console proof from the Vite source tree.
+- Check the HelyxLab signature in the navigation regression suite.
+
 ## 1.1.1
 
 - Removed the dedicated Helyx tab and panel. The institutional Helyx link remains in the footer.

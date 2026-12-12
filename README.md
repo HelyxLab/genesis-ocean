@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://genesisocean.helyxlab.workers.dev/">Website</a> ·
   <a href="https://github.com/HelyxLab/genesis-ocean/releases/latest">Latest release</a> ·
-  <a href="CHANGELOG.md#111">v1.1.1 release notes</a>
+  <a href="CHANGELOG.md#112">v1.1.2 release notes</a>
 </p>
 
 Genesis Ocean turns public blockchain data into an interactive 3D universe, where validators, delegators and transactions become celestial bodies.

@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://genesisocean.helyxlab.workers.dev/sitemap.xml

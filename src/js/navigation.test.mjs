@@ -10,7 +10,7 @@ test('navigation and panels match the four supported routes and retain the insti
   const routes = (attribute) => Array.from(html.matchAll(new RegExp(`\\b${attribute}="([^"]+)"`, 'g')), (match) => match[1]);
   assert.deepEqual(routes('data-section'), sections);
   assert.deepEqual(routes('data-view'), sections);
-  assert.match(html, /<\/main>\s*<footer class="site-footer">[\s\S]*?<a href="https:\/\/helyx\.helyxlab\.workers\.dev\/">Helyx<\/a>/);
+  assert.match(html, /<\/main>\s*<footer class="site-footer">[\s\S]*?<span class="lab-signature">© 2026 <a href="https:\/\/helyx\.helyxlab\.workers\.dev\/">HelyxLab<\/a><\/span>/);
 });
 
 test('legacy Helyx bookmarks open Universe on load and after hash changes', (t) => {
