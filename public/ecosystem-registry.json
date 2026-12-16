@@ -907,23 +907,32 @@
     },
     {
       "id": "lcserve-infra",
-      "name": "LCserve EVM RPC",
+      "name": "LCserve Genesis L1 Infrastructure",
       "category": "validator-node-tools",
-      "badge": "EVM JSON-RPC",
-      "description": "A public EVM JSON-RPC endpoint for Genesis L1, chain ID 29. Use it with an Ethereum JSON-RPC client.",
-      "endpoint": "api.lcserve.net",
-      "url": "https://api.lcserve.net/",
+      "badge": "Community RPC",
+      "description": "Community-operated CometBFT RPC, REST, gRPC and EVM JSON-RPC for Genesis L1 (EVM chain ID 29). Historical data sampled as far back as block 7,400,218 (16 Dec 2026). One operator, best effort; no guarantee of coverage, state retention or uptime.",
+      "endpoint": "lcserve.net",
+      "url": "https://lcserve.net/#evm",
       "icon": [
         { "tag": "polyline", "points": "8 6 3 12 8 18" },
         { "tag": "polyline", "points": "16 6 21 12 16 18" },
         { "tag": "line", "x1": "13", "y1": "5", "x2": "11", "y2": "19" }
       ],
       "entityType": "service",
+      "resources": [
+        { "url": "https://rpc.lcserve.net", "label": "CometBFT RPC" },
+        { "url": "https://lcd.lcserve.net", "label": "Cosmos REST (LCD)" },
+        { "url": "https://lcserve.net/#grpc", "label": "gRPC notes (prefer TLS on grpc.lcserve.net:443)" },
+        { "url": "https://evm.lcserve.net", "label": "EVM JSON-RPC (canonical)" },
+        { "url": "https://api.lcserve.net", "label": "EVM JSON-RPC (compatibility alias, same operator)" },
+        { "url": "https://lcserve.net/#fair-use", "label": "Service limits and fair use" }
+      ],
       "sources": [
-        { "url": "https://api.lcserve.net/", "label": "JSON-RPC endpoint checked with eth_chainId" },
+        { "url": "https://lcserve.net/#evm", "label": "LCserve operator documentation" },
+        { "url": "https://lcserve.net/#fair-use", "label": "LCserve best-effort and fair-use policy" },
         { "url": "https://chainlist.org/chain/29", "label": "Genesis L1 EVM chain profile" }
       ],
-      "verifiedOn": "2026-12-08",
+      "verifiedOn": "2026-12-16",
       "classifications": [
         "built-on",
         "built-for"

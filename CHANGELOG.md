@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.3
+
+- Update the LCserve directory card with Genesis L1 interfaces, fair-use guidance and dated historical sampling.
+
 ## 1.1.2
 
 - Standardize the HelyxLab signature on the main and legal pages.
