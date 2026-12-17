@@ -278,7 +278,7 @@ Keyboard navigation, screen-reader support, focus management and real-device acc
 
 The established footer signature is:
 
-© 2026 Helyx · MIT Licensed · GitHub · Legal & Transparency
+Both the home page and Legal show one linked institutional signature: © 2026 HelyxLab. The resource links remain MIT Licensed, GitHub, and Legal & Transparency. The source license and notices retain their existing attribution.
 
 <a id="8-cosmos-and-evm-interoperability"></a>
 

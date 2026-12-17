@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4
+
+- Remove the duplicate visual copyright mark from the home and Legal pages; retain the HelyxLab signature, license links and notices.
+
 ## 1.1.3
 
 - Update the LCserve directory card with Genesis L1 interfaces, fair-use guidance and dated historical sampling.
