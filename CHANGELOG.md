@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- Add GL1 Watch to the Ecosystem Directory under Validator & Node Tools, highlighting the dashboard and read-only staking view.
+
 ## 1.1.4
 
 - Remove the duplicate visual copyright mark from the home and Legal pages; retain the HelyxLab signature, license links and notices.

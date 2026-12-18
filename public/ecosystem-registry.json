@@ -747,6 +747,29 @@
       }
     },
     {
+      "id": "gl1-watch",
+      "name": "GL1 Watch",
+      "category": "validator-node-tools",
+      "badge": "Validator Dashboard",
+      "description": "Independent Genesis L1 dashboard for validator rankings, recent blocks, signature participation, and governance, with read-only address and staking views.",
+      "endpoint": "gl1.watch",
+      "url": "https://gl1.watch/",
+      "icon": [
+        { "tag": "rect", "x": "3", "y": "4", "width": "18", "height": "14", "rx": "2" },
+        { "tag": "path", "d": "M6 12h3l2-4 2 6 2-3h3M8 21h8" }
+      ],
+      "entityType": "application",
+      "sources": [
+        { "url": "https://gl1.watch/", "label": "Network dashboard and data sources" },
+        { "url": "https://gl1.watch/#/validators", "label": "Validator rankings and signing metrics" },
+        { "url": "https://gl1.watch/#/stake", "label": "Read-only staking view" }
+      ],
+      "verifiedOn": "2026-12-18",
+      "classifications": [
+        "built-for"
+      ]
+    },
+    {
       "id": "phaseflow",
       "name": "Helyx Phaseflow",
       "category": "validator-node-tools",

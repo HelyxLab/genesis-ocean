@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 53 entries across eight categories', () => {
+test('registry v1 contains 54 entries across eight categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 53);
+  assert.equal(registry.entries.length, 54);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem', 'validator-node-tools',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [9, 3, 2, 9, 3, 7, 5, 15]);
+  assert.deepEqual(counts, [9, 3, 2, 9, 3, 7, 5, 16]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -23,6 +23,7 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['community-api', 'validator-node-tools', 'service'],
     ['genesisd', 'validator-node-tools', 'software'],
     ['phaseflow', 'validator-node-tools', 'application'],
+    ['gl1-watch', 'validator-node-tools', 'application'],
     ['thirdweb-genesisl1', 'dev', 'external_integration'],
     ['cipher-nodes', 'ecosystem', 'service'],
     ['anode', 'explore', 'application'],
@@ -415,7 +416,7 @@ test('archiving hides a card and its related links while preserving its reserved
   const entries = registry.entries.map((entry) => entry.id === target ? { ...entry, state: 'archived' } : entry);
   const archived = renderApps(template, { ...registry, entries });
   assert.doesNotMatch(archived, /data-app-id="gl1x-api-reference"|href="https:\/\/gl1x\.com\/api-reference"/);
-  assert.match(archived, /Showing 52 of 52 resources/);
+  assert.match(archived, /Showing 53 of 53 resources/);
   assert.throws(() => renderApps(template, { ...registry, entries: [...entries, registry.entries.find(({ id }) => id === target)] }), /duplicate entry ID/);
   assert.match(renderApps(template, registry), /data-app-id="gl1x-api-reference"/);
 });
