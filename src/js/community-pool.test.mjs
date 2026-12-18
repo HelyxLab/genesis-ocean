@@ -318,6 +318,62 @@ test('24h change is tied to the balance snapshot and ignores a superseded lookup
   });
 });
 
+test('Community Pool recovers when an initially backgrounded page becomes visible', async () => {
+  await withDocument(async () => {
+    const visibility = new EventTarget();
+    document.addEventListener = visibility.addEventListener.bind(visibility);
+    document.hidden = true;
+    const container = createPoolContainer();
+    let calls = 0;
+    initCommunityPool({ api: { getCommunityPool: async () => { calls += 1; return validPool(); } }, container });
+    assert.equal(calls, 0);
+    document.hidden = false;
+    visibility.dispatchEvent(new Event('visibilitychange'));
+    visibility.dispatchEvent(new Event('visibilitychange'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(calls, 1);
+    assert.equal(container.elements.get('[data-pool-balance]').textContent, '1,234.56 L1');
+    visibility.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(calls, 1);
+  });
+});
+
+test('opening Community Pool retries an unsuccessful background prefetch only while there is no snapshot', async () => {
+  await withDocument(async () => {
+    const previousObserver = globalThis.MutationObserver;
+    let onSectionChange;
+    globalThis.MutationObserver = class {
+      constructor(callback) { onSectionChange = callback; }
+      observe() {}
+    };
+    try {
+      const container = createPoolContainer();
+      container.hidden = true;
+      let calls = 0;
+      const api = { getCommunityPool: async () => {
+        if (++calls === 1) throw new Error('Transient fetch failure');
+        return validPool();
+      } };
+      initCommunityPool({ api, container });
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      assert.equal(calls, 1);
+      assert.equal(container.elements.get('[data-pool-error]').hidden, false);
+      container.hidden = false;
+      onSectionChange();
+      onSectionChange();
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      assert.equal(calls, 2);
+      assert.equal(container.elements.get('[data-pool-error]').hidden, true);
+      assert.equal(container.elements.get('[data-pool-balance]').textContent, '1,234.56 L1');
+      onSectionChange();
+      assert.equal(calls, 2);
+    } finally {
+      if (previousObserver === undefined) delete globalThis.MutationObserver;
+      else globalThis.MutationObserver = previousObserver;
+    }
+  });
+});
+
 test('initCommunityPool loading state hides indicators', async () => {
   await withDocument(async () => {
     const container = createPoolContainer();

@@ -3,6 +3,7 @@
 ## 1.1.5
 
 - Add GL1 Watch to the Ecosystem Directory under Validator & Node Tools, highlighting the dashboard and read-only staking view.
+- Load missing Community Pool indicators when the view becomes visible, without refetching an already loaded balance.
 
 ## 1.1.4
 

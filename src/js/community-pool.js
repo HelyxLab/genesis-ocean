@@ -354,10 +354,6 @@ export function initCommunityPool({ api, governanceApi = null, container, blockH
     }
   }
 
-  if (change24hEl && typeof MutationObserver === 'function') {
-    new MutationObserver(updateChange).observe(container, { attributes: true, attributeFilter: ['hidden'] });
-  }
-
   function proposalStatusLabel(status) {
     if (status === 'PROPOSAL_STATUS_PASSED') return 'Approved';
     if (status === 'PROPOSAL_STATUS_REJECTED') return 'Rejected';
@@ -516,6 +512,17 @@ export function initCommunityPool({ api, governanceApi = null, container, blockH
     if (initial) setLiveBlockHeight(initial);
   }
   blockHeight?.subscribeBlockHeight?.(setLiveBlockHeight);
+
+  function refreshOnOpen() {
+    if (document.hidden || container.hidden) return;
+    if (!currentBalance) void refresh();
+    else void updateChange();
+  }
+
+  if (typeof MutationObserver === 'function') {
+    new MutationObserver(refreshOnOpen).observe(container, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  document.addEventListener?.('visibilitychange', refreshOnOpen);
 
   refresh();
   refreshProposals();
