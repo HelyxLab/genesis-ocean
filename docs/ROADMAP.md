@@ -6,7 +6,7 @@ The [product vision](PRODUCT_VISION.md) describes the experience and architectur
 
 ## Current release
 
-**v1.1.1** simplifies navigation to Universe, Uptime, Community Pool, and Ecosystem. Legacy `#helyx` bookmarks open Universe. See the [release notes](../CHANGELOG.md#111) and [publication checklist](RELEASE_CHECKLIST.md).
+**v1.1.6** updates the Vicky_Pulsican infrastructure listing and adds its Genesis L1 explorer and node guides to the Ecosystem Directory. Legacy `#helyx` bookmarks still open Universe. See the [release notes](../CHANGELOG.md#116) and [publication checklist](RELEASE_CHECKLIST.md).
 
 ## First public release
 

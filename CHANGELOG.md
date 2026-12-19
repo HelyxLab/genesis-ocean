@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.6
+
+- Refresh the Vicky_Pulsican infrastructure listing and add separate entries for its Genesis L1 explorer and mainnet node guides.
+
 ## 1.1.5
 
 - Add GL1 Watch to the Ecosystem Directory under Validator & Node Tools, highlighting the dashboard and read-only staking view.

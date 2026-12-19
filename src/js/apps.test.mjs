@@ -7,14 +7,14 @@ import { initApps } from './apps.js';
 const registry = JSON.parse(readFileSync(new URL('../../public/ecosystem-registry.json', import.meta.url), 'utf8'));
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
-test('registry v1 contains 54 entries across eight categories', () => {
+test('registry v1 contains 56 entries across eight categories', () => {
   assert.equal(registry.schemaVersion, 1);
-  assert.equal(registry.entries.length, 54);
+  assert.equal(registry.entries.length, 56);
   assert.deepEqual(registry.categories.map(({ id }) => id), [
     'explore', 'wallets', 'defi', 'dapps-science', 'network-tools', 'dev', 'ecosystem', 'validator-node-tools',
   ]);
   const counts = registry.categories.map(({ id }) => registry.entries.filter((entry) => entry.category === id).length);
-  assert.deepEqual(counts, [9, 3, 2, 9, 3, 7, 5, 16]);
+  assert.deepEqual(counts, [10, 3, 2, 9, 3, 7, 5, 17]);
 });
 
 test('curated listings preserve stable IDs and carry public source references', () => {
@@ -44,6 +44,8 @@ test('curated listings preserve stable IDs and carry public source references', 
     ['utsa-explorer', 'explore', 'application'],
     ['utsa-services', 'validator-node-tools', 'documentation'],
     ['vicky-infra', 'validator-node-tools', 'documentation'],
+    ['vicky-explorer', 'explore', 'application'],
+    ['vicky-node-guides', 'validator-node-tools', 'documentation'],
     ['liveraven-archive', 'validator-node-tools', 'service'],
     ['chessnetv2', 'dapps-science', 'application'],
   ];
@@ -60,6 +62,30 @@ test('curated listings preserve stable IDs and carry public source references', 
       assert.ok(!source.username && !source.password);
     }
     assert.equal(entry.media, undefined, `Unexpected external media for ${id}`);
+  }
+});
+
+test('GL1Infra keeps its existing infrastructure ID and links to distinct Genesis L1 resources', () => {
+  const entries = new Map(registry.entries.map((entry) => [entry.id, entry]));
+  const infra = entries.get('vicky-infra');
+  const explorer = entries.get('vicky-explorer');
+  const guide = entries.get('vicky-node-guides');
+  assert.equal(infra.url, 'https://vickypulsican.com/');
+  assert.equal(infra.validatorMoniker, 'Vicky_Pulsican');
+  assert.ok(infra.aliases.includes('GL1Infra'));
+  const card = renderApps(template, registry)
+    .match(/<article\b[^>]*data-app-id="vicky-infra"[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, 'Missing Vicky_Pulsican infrastructure card');
+  assert.match(card, /<p class="app-card-credit">Vicky_Pulsican<\/p>/);
+  assert.doesNotMatch(card, /Validator <bdi>/);
+  assert.match(card, /data-search="[^"]*\bGL1Infra\b/);
+  assert.equal(infra.repository, 'https://github.com/VickyPulsican/GenesisL1-Infrastructure');
+  assert.equal(explorer.url, 'https://explorer.vickypulsican.com/#/genesisl1');
+  assert.equal(guide.url, 'https://vicky-pulsican.gitbook.io/vicky_pulsican-docs/mainnet/genesisl1');
+  assert.deepEqual(infra.relatedRecords.map(({ id }) => id), [explorer.id, guide.id]);
+  for (const resource of [infra, explorer, guide]) {
+    assert.equal(resource.maintainer.name, 'Vicky_Pulsican');
+    assert.ok(resource.sources.some(({ url }) => url === resource.url));
   }
 });
 
@@ -416,7 +442,7 @@ test('archiving hides a card and its related links while preserving its reserved
   const entries = registry.entries.map((entry) => entry.id === target ? { ...entry, state: 'archived' } : entry);
   const archived = renderApps(template, { ...registry, entries });
   assert.doesNotMatch(archived, /data-app-id="gl1x-api-reference"|href="https:\/\/gl1x\.com\/api-reference"/);
-  assert.match(archived, /Showing 53 of 53 resources/);
+  assert.match(archived, /Showing 55 of 55 resources/);
   assert.throws(() => renderApps(template, { ...registry, entries: [...entries, registry.entries.find(({ id }) => id === target)] }), /duplicate entry ID/);
   assert.match(renderApps(template, registry), /data-app-id="gl1x-api-reference"/);
 });

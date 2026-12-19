@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://genesisocean.helyxlab.workers.dev/">Website</a> ·
   <a href="https://github.com/HelyxLab/genesis-ocean/releases/latest">Latest release</a> ·
-  <a href="CHANGELOG.md#115">v1.1.5 release notes</a>
+  <a href="CHANGELOG.md#116">v1.1.6 release notes</a>
 </p>
 
 Genesis Ocean turns public blockchain data into an interactive 3D universe, where validators, delegators and transactions become celestial bodies.
@@ -23,7 +23,7 @@ An independent, open-source project by [Helyx](https://helyx.helyxlab.workers.de
 - **Universe** — Explore active validators, delegator clusters and associated transactions in 3D. The network core responds to new blocks.
 - **Uptime** — Inspect recent validator signatures and a separate slashing-based uptime percentage.
 - **Community Pool** — View balances, historical comparisons and governance spending proposals.
-- **Ecosystem** — Search 54 Genesis L1 resources across eight categories. Open the Ecosystem Directory from the navigation or through an existing `#apps` bookmark.
+- **Ecosystem** — Search 56 Genesis L1 resources across eight categories. Open the Ecosystem Directory from the navigation or through an existing `#apps` bookmark.
 
 Legacy `#helyx` bookmarks open Universe. The institutional Helyx site is linked in the footer.
 
